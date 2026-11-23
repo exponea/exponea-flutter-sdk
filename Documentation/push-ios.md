@@ -88,7 +88,7 @@ import exponea
 > 2. Add `FlutterImplicitEngineDelegate` conformance to your `AppDelegate` and move `GeneratedPluginRegistrant.register` to `didInitializeImplicitFlutterEngine` — calling `GeneratedPluginRegistrant.register(with: self)` in `application:didFinishLaunchingWithOptions:` doesn't work in UIScene mode.
 > 3. Add a `UIApplicationSceneManifest` entry to your `Info.plist` with `UISceneDelegateClassName` set to `FlutterSceneDelegate`.
 >
-> Refer to Flutter's [UISceneDelegate adoption guide](https://docs.flutter.dev/release/breaking-changes/uiscenedelegate) for full migration instructions, and to the [Flutter SDK version update guide](version-update.md#update-to-version-300-or-higher) for the complete Exponea SDK 3.0.0+ checklist.
+> Refer to Flutter's [UISceneDelegate adoption guide](https://docs.flutter.dev/release/breaking-changes/uiscenedelegate) for full migration instructions, and to the [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update#update-to-version-300-or-higher) for the complete Exponea SDK 3.0.0+ checklist.
 
 If you don't want to or are not able to extend `ExponeaFlutterAppDelegate`, use it as a reference for implementing the required delegate methods yourself.
 

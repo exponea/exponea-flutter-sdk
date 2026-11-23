@@ -43,7 +43,7 @@ Follow Flutter's [UISceneDelegate adoption guide](https://docs.flutter.dev/relea
 - Remove any `GeneratedPluginRegistrant.register(with: self)` call from `application(_:didFinishLaunchingWithOptions:)`.
 - Add a `UIApplicationSceneManifest` entry to your `Info.plist` with `UISceneDelegateClassName` set to `FlutterSceneDelegate`.
 
-For Universal Links only: if you use `ExponeaFlutterAppDelegate`, no further SDK-specific changes are required — the SDK tracks Universal Links under the UIScene lifecycle automatically via `FlutterSceneLifeCycleDelegate`. If you use a fully custom `AppDelegate` / `SceneDelegate` that doesn't extend `ExponeaFlutterAppDelegate` or forward Flutter scene lifecycle events, refer to the [Universal Links documentation](app-links.md) for manual forwarding instructions.
+For Universal Links only: if you use `ExponeaFlutterAppDelegate`, no further SDK-specific changes are required — the SDK tracks Universal Links under the UIScene lifecycle automatically via `FlutterSceneLifeCycleDelegate`. If you use a fully custom `AppDelegate` / `SceneDelegate` that doesn't extend `ExponeaFlutterAppDelegate` or forward Flutter scene lifecycle events, refer to the [Universal Links documentation](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-links) for manual forwarding instructions.
 
 ### 3. New configuration and auth APIs (optional migration)
 
