@@ -5,6 +5,7 @@
 
 import ExponeaSDK
 import Foundation
+import Flutter
 
 public class FlutterInAppContentBlockCarousel: NSObject, FlutterPlatformView {
 

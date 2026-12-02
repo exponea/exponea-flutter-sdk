@@ -11,7 +11,7 @@ content:
 
 ## Install the SDK
 
-The Exponea Flutter SDK can be installed or updated through a dependency in your app's [pubspec](https://docs.flutter.dev/tools/pubspec). [CocoaPods](https://cocoapods.org/) is required to set up the iOS app.
+The Exponea Flutter SDK can be installed or updated through a dependency in your app's [pubspec](https://docs.flutter.dev/tools/pubspec). On iOS, Flutter installs the native iOS SDK through [Swift Package Manager](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers).
 
 > 📘
 >
@@ -19,7 +19,7 @@ The Exponea Flutter SDK can be installed or updated through a dependency in your
 
 > ❗️
 >
-> **SDK versions 3.0.0 and higher** require **Dart 3.10+** and **Flutter 3.38+**. Upgrade your toolchain before updating to a JWT/Stream release. For more information, see [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update#update-to-version-300-or-higher).
+> **SDK versions 4.0.0 and higher** require **Dart 3.12+** and **Flutter 3.44+**. **SDK versions 3.0.0 to 3.x.x** require **Dart 3.10+** and **Flutter 3.38+**. Upgrade your toolchain before updating the SDK. For more information, see [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update).
 
 ### Add dependency
 
@@ -34,21 +34,36 @@ Optionally, you can specify a minimum version (for example, `^3.1.0`) or a versi
 
 ### iOS setup
 
-> 🚧 Swift Package Manager support is planned for the next release
+The SDK supports Swift Package Manager, which Flutter 3.44 and later use by default. The next time you build the iOS app, for example with `flutter build ios` or `flutter run`, Flutter adds the native iOS SDK (`ExponeaSDK`) to your Xcode project. You don't need to run any other command.
+
+Keep Swift Package Manager turned on, because Flutter recommends against turning it off. CocoaPods trunk becomes read-only on December 2, 2026. Native iOS SDK 5.1.0 is the last version on CocoaPods trunk. Later versions, including bug fixes and security fixes, are available only from the native SDK's GitHub repository.
+
+The SDK supports iOS 15.0 and later. In Xcode, set **iOS Deployment Target** to 15.0 or higher for your app target and any notification extensions.
+
+#### CocoaPods
+
+> 🚧 CocoaPods is a temporary fallback
 >
-> On iOS, the SDK currently supports only CocoaPods. Flutter 3.44 and later enable Swift Package Manager by default, so iOS builds log the following warning:
+> The SDK supports CocoaPods only for apps that turned off Swift Package Manager. It will remove CocoaPods support in a future major version, after Flutter stops allowing you to turn off Swift Package Manager. Plan to move your app to Swift Package Manager.
+
+If your app turned off Swift Package Manager, Flutter installs the SDK through [CocoaPods](https://cocoapods.org/) instead.
+
+Native iOS SDK versions after 5.1.0 aren't published to CocoaPods trunk. CocoaPods therefore installs the native iOS SDK (`ExponeaSDK`) from its GitHub repository. Add the following line to the `Runner` target in your `ios/Podfile`:
+
+```ruby
+target 'Runner' do
+  use_frameworks!
+
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+end
+```
+
+Set the tag to the `ExponeaSDK` version that the Flutter SDK uses. The [release notes](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-release-notes) for each Flutter SDK release name this version. If the tag doesn't match, `pod install` stops with `CocoaPods could not find compatible versions for pod "ExponeaSDK"` and shows the version the Flutter SDK needs. For example, `exponea (from .symlinks/plugins/exponea/ios) was resolved to 0.0.1, which depends on ExponeaSDK (= 5.1.0)`.
+
+> ❗️
 >
-> ```
-> The following plugins do not support Swift Package Manager for ios:
->   - exponea
-> This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
-> ```
->
-> Your app still builds, because Flutter installs the SDK through CocoaPods. Keep CocoaPods installed. If your app doesn't have an `ios/Podfile` yet, Flutter creates one the first time you build the iOS app, for example with `flutter build ios` or `flutter run`.
->
-> Don't turn off Swift Package Manager. Flutter recommends against it, and future versions of the Exponea Flutter SDK are planned to install the native iOS SDK through it.
->
-> CocoaPods trunk becomes read-only on December 2, 2026. Native iOS SDK versions already published to CocoaPods stay installable, so your existing builds keep working. Native iOS SDK versions released after that date, including bug fixes and security fixes, won't be published to CocoaPods trunk. To keep receiving them, update to an Exponea Flutter SDK version with Swift Package Manager support when it's released.
+> Add this line only if your app turned Swift Package Manager off. With Swift Package Manager on, Flutter already adds `ExponeaSDK` to your app through the Swift package, and the pod would add a second copy. The app still builds, but at launch it logs `Class … is implemented in both …` for every `ExponeaSDK` class, which can cause crashes. If you turn Swift Package Manager on again, remove this line from `ios/Podfile` and run `pod install`.
 
 To resolve the Exponea SDK dependencies for the iOS app, first `cd` into the `ios` directory in your project:
 
@@ -62,11 +77,11 @@ Then run the following command:
 pod install
 ```
 
-The minimum supported iOS version for the SDK is 15.0. You may need to change the iOS version on the first line of your `ios/Podfile` to `platform :ios, '15.0'`, or higher.
+You may need to change the iOS version on the first line of your `ios/Podfile` to `platform :ios, '15.0'`, or higher.
 
 > ❗️
 >
-> **Xcode 27 compatibility:** CocoaPods sets each pod target's deployment target from that pod's podspec, not from your app's `platform :ios` line alone. Flutter plugins and other transitive dependencies may still declare iOS 9.0–13.0. Add or merge the following `post_install` hook in your `ios/Podfile` (keep any existing `flutter_additional_ios_build_settings` call):
+> **Xcode 27 compatibility (CocoaPods only):** CocoaPods sets each pod target's deployment target from that pod's podspec, not only from the `platform :ios` line in your app. Flutter plugins and other transitive dependencies may still declare iOS 9.0–13.0. Add or merge the following `post_install` hook in your `ios/Podfile`, and keep any existing `flutter_additional_ios_build_settings` call:
 >
 > ```ruby
 > post_install do |installer|

@@ -13,15 +13,61 @@ This guide will help you upgrade your Exponea SDK to the new version.
 
 > 🚧 Planned for the next release
 >
-> The next release is planned to add Swift Package Manager support on iOS and to migrate the Android plugin to built-in Kotlin. Until then, Flutter logs a build warning for each, and your app still builds. On Android, keep `android.builtInKotlin=false` in `android/gradle.properties` until the SDK supports built-in Kotlin.
->
-> CocoaPods trunk becomes read-only on December 2, 2026. Native iOS SDK versions released after that date, including bug fixes and security fixes, won't be published to CocoaPods trunk. To keep receiving them, update to an Exponea Flutter SDK version with Swift Package Manager support when it's released, and don't turn off Swift Package Manager in Flutter.
->
-> For details, see [iOS setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#ios-setup) and [Android setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#android-setup).
+> The SDK plans to migrate the Android plugin to built-in Kotlin in the next release. Until then, Flutter logs a build warning, but your app still builds. Keep `android.builtInKotlin=false` in `android/gradle.properties` until the SDK supports built-in Kotlin. For details, see [Android setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#android-setup).
 
 > 📘 Update the notification extensions too
 >
-> If you use rich push notifications, update `ExponeaSDK-Notifications` in the extension targets of your `ios/Podfile` every time you update the Flutter SDK. Use the `ExponeaSDK` version from `ios/Podfile.lock`. CocoaPods doesn't warn you when the two versions differ. For details, see [Rich push notifications](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-push-ios#rich-push-notifications).
+If you use rich push notifications, update `ExponeaSDK-Notifications` in your extension targets to the same version as `ExponeaSDK` every time you update the Flutter SDK.
+
+If you use Swift Package Manager, update the exact version of the `exponea-ios-sdk` package in your Xcode project. Xcode reports a conflict when the versions differ.
+
+If you use CocoaPods, update the `:tag` in `ios/Podfile` to the `ExponeaSDK` version that the Flutter SDK uses. Update it for `ExponeaSDK` in your `Runner` target and for `ExponeaSDK-Notifications` in your extension targets. CocoaPods doesn't warn you when the two versions differ.
+
+For details, see [Rich push notifications](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-push-ios#rich-push-notifications).
+
+## Update from 3.x.x to 4.x.x
+
+Version 4.0.0 adds Swift Package Manager support on iOS.
+
+### 1. Dart and Flutter version requirements
+
+* **Flutter:** 3.44.0 or higher (`flutter upgrade`)
+* **Dart:** 3.12.0 or higher (`sdk: '>=3.12.0 <4.0.0'`)
+
+### 2. Swift Package Manager
+
+Flutter 3.44 and later use Swift Package Manager by default, and the SDK now installs the native iOS SDK through it. Keep Swift Package Manager turned on. You no longer need to run `pod install` for the SDK.
+
+After you update the SDK, run `flutter clean` and build the iOS app, for example with `flutter build ios` or `flutter run`. Flutter adds the SDK to your Xcode project as a Swift package and removes the `exponea` and `ExponeaSDK` pods from `ios/Podfile.lock`. The Flutter build warning `The following plugins do not support Swift Package Manager for ios: exponea` no longer appears.
+
+If your app turned off Swift Package Manager, Flutter keeps installing the SDK through CocoaPods. CocoaPods is a temporary fallback. A future major version of the SDK will remove CocoaPods support, after Flutter stops allowing you to turn off Swift Package Manager. Plan to move your app to Swift Package Manager.
+
+Native iOS SDK versions after 5.1.0 aren't published to CocoaPods trunk. Add the following line to the `Runner` target in `ios/Podfile`, then run `pod install` in the `ios` directory:
+
+```ruby
+pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+```
+
+The tag must be the `ExponeaSDK` version that the Flutter SDK uses. Don't add this line with Swift Package Manager on, because Flutter then already adds `ExponeaSDK` through the Swift package. If you turn Swift Package Manager on again, remove the line and run `pod install`. For details, see [CocoaPods setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#cocoapods).
+
+### 3. Notification extensions
+
+If you use rich push notifications, move `ExponeaSDK-Notifications` in your extension targets from CocoaPods to Swift Package Manager:
+
+1. Remove `pod 'ExponeaSDK-Notifications'` from the extension targets in `ios/Podfile`, and remove those targets from the `Podfile` if they contain no other pods. Run `pod install`.
+2. Add the `exponea-ios-sdk` package to your Xcode project with the exact version of `ExponeaSDK` that the Flutter SDK uses, and add the `ExponeaSDK-Notifications` library to each extension target. See [Rich push notifications](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-push-ios#rich-push-notifications) for the steps.
+
+If your app turned Swift Package Manager off, keep `ExponeaSDK-Notifications` in `ios/Podfile`, and install it from the GitHub repository with the same tag as `ExponeaSDK`:
+
+```ruby
+pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+```
+
+### 4. iOS plugin class and registry key
+
+The Objective-C class `ExponeaPlugin` on iOS is removed. Flutter now registers the plugin through `SwiftExponeaPlugin`, and the generated `GeneratedPluginRegistrant` picks up the change automatically. Change your code only if you registered the plugin manually from Objective-C, for example with `[ExponeaPlugin registerWithRegistrar:...]`. In that case, call `[SwiftExponeaPlugin registerWithRegistrar:...]` instead. `ExponeaFlutterAppDelegate` and the `SwiftExponeaPlugin` static methods don't change.
+
+The plugin's key in the Flutter plugin registry also changes from `ExponeaPlugin` to `SwiftExponeaPlugin`. If your native code looks up the plugin by that key, change the string to `SwiftExponeaPlugin`. For example, change `hasPlugin("ExponeaPlugin")`, `registrar(forPlugin: "ExponeaPlugin")`, or `valuePublished(byPlugin: "ExponeaPlugin")`. The error code `ExponeaPlugin` in `PlatformException` doesn't change.
 
 ## Update to version 3.0.0 or higher
 

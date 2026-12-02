@@ -1,6 +1,12 @@
 Documentation/
 
 build/
+.build/
+.swiftpm/
+.dart_tool/
+.idea/
+.vscode/
+*.iml
 AGENTS.md
 **/AGENTS.md
 CLAUDE.md

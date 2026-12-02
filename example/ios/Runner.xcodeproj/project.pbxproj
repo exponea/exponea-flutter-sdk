@@ -12,7 +12,6 @@
 		0B067887578C1AB11AA8F692 /* RecommendationOptionsSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75556DD146AD68D3381DC2CC /* RecommendationOptionsSpec.swift */; };
 		0C33E984B1006245A4D3C705 /* ExampleAuthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C3AB9420459EA05F05AF3B /* ExampleAuthProvider.swift */; };
 		12CDDE2FAE10F010ED7F3B93 /* InAppMessageActionStreamHandlerSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9507B40620AB511A6101BD70 /* InAppMessageActionStreamHandlerSpec.swift */; };
-		131E3BE71C28699C05761A48 /* Pods_ExampleNotificationService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65BC4E6AAD45BFDDF9D0A8C2 /* Pods_ExampleNotificationService.framework */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		1607D951BF20B9D28229FD48 /* DeeplinkHandlingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFAB00B174E875F74426ED68 /* DeeplinkHandlingTests.swift */; };
 		276ABE13C5539EC9047FD6C7 /* FlushModeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7924634EBC23AE13AC9CCBC /* FlushModeSpec.swift */; };
@@ -22,16 +21,17 @@
 		37537D61405D1AC9523E94C8 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B83457F249635EC82F90DFF /* NotificationService.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		430411049CB7C74D8592C4CC /* ExponeaFlutterAppDelegateSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35594435482D3D116DE6D97 /* ExponeaFlutterAppDelegateSpec.swift */; };
+		443E099D7652B361D0F26298 /* ExponeaSDK-Notifications in Frameworks */ = {isa = PBXBuildFile; productRef = 3F5C43B52540140302592A7A /* ExponeaSDK-Notifications */; };
 		4E7037B4FC095481B9B15A15 /* TestUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10FEDF2DE4B6A2840319D663 /* TestUtil.swift */; };
 		5A0A650BA0A018B0FF04C9DD /* ExponeaConfigurationChangeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3351E119DAABBB88E521B45 /* ExponeaConfigurationChangeSpec.swift */; };
 		5CBEFDFFD86BF7C65079350C /* ExampleNotificationContent.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 607B31BEBC9EB1BB47E64883 /* ExampleNotificationContent.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		5F5117B5C57680D5F852ED2F /* Pods_ExampleNotificationContent.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DD5E3F96AD718862C2D47A05 /* Pods_ExampleNotificationContent.framework */; };
 		5F6567B5E875F081A7386D21 /* OpenedPushSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70C32881F221826622F87EC /* OpenedPushSpec.swift */; };
 		698069F14F17EACC9D5E3B8E /* UserNotificationsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 68A661D2F76B9564D53FCF22 /* UserNotificationsUI.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		7AD8229D55567AB3BFD5F538 /* ConsentSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AD28990E32B919070683FA /* ConsentSpec.swift */; };
 		8A7C3F0343B3126B9B91A112 /* JsonDataParserSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2406E3575E002CD5DD70EB5 /* JsonDataParserSpec.swift */; };
+		8ADE879B3207EB476D266D96 /* ExponeaSDK-Notifications in Frameworks */ = {isa = PBXBuildFile; productRef = 032A14F897F92FCD04E72F9D /* ExponeaSDK-Notifications */; };
 		8C7F2C05704AAC20DCE338EB /* ExponeaConfigurationSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EFAECB7E3002DBF5E645D08 /* ExponeaConfigurationSpec.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
@@ -43,12 +43,12 @@
 		AF7F60C644615CD377393941 /* LogLevelSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA2FB893FFAC97A0B79EDF4 /* LogLevelSpec.swift */; };
 		B0CAA00607E4932F3F47AE60 /* SwiftExponeaPluginSceneLifeCycleSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4398E318E7F0E69CC6203F2F /* SwiftExponeaPluginSceneLifeCycleSpec.swift */; };
 		B5761329F6E03EE9D30BED0A /* RuntimeInAppContentBlockControllerBridgeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA73A66A94337EE1A7C5C91F /* RuntimeInAppContentBlockControllerBridgeSpec.swift */; };
-		C4A1B2C3D4E5F60718293A4C /* ContentBlockCarouselSelectionBridgeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A1B2C3D4E5F60718293A4B /* ContentBlockCarouselSelectionBridgeSpec.swift */; };
 		B6B4C4AFF803D16770F2E06A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C4B530330082F225A43B95A /* Foundation.framework */; };
 		B7F5D27A2A7F0F0B39612CD0 /* NSDictionaryGetSafelySpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E7E7832F3D9919E629B6FBB /* NSDictionaryGetSafelySpec.swift */; };
 		BB42CD31AE7C952449C4B576 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6334DF389954F2F87CE17541 /* Pods_RunnerTests.framework */; };
 		C19834799023C10EBE49AD66 /* SegmentationDataStreamHandlerSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91870CC72DAD5DA7BECA8CB4 /* SegmentationDataStreamHandlerSpec.swift */; };
 		C4871368E5E85FDE0FFFE51B /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0572C103813534A05EA782D5 /* UserNotifications.framework */; };
+		C4A1B2C3D4E5F60718293A4C /* ContentBlockCarouselSelectionBridgeSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A1B2C3D4E5F60718293A4B /* ContentBlockCarouselSelectionBridgeSpec.swift */; };
 		D06C51ED2E11C017D8469403 /* ExponeaEventSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B69B3167728F4CD72FEF62E3 /* ExponeaEventSpec.swift */; };
 		D2576FF1F43AB3E2F5567EF7 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0572C103813534A05EA782D5 /* UserNotifications.framework */; };
 		D41D01C91F93CDEBFCE3BD97 /* FlushDataAwaitingCompletionSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2B0D29F1639864AEFBDC0F /* FlushDataAwaitingCompletionSpec.swift */; };
@@ -114,8 +114,6 @@
 		10FEDF2DE4B6A2840319D663 /* TestUtil.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestUtil.swift; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
-		151A4D87FE208632F388F5BE /* Pods-ExampleNotificationContent.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExampleNotificationContent.profile.xcconfig"; path = "Target Support Files/Pods-ExampleNotificationContent/Pods-ExampleNotificationContent.profile.xcconfig"; sourceTree = "<group>"; };
-		22C02B8AED6FE028F6032D07 /* Pods-ExampleNotificationService.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExampleNotificationService.debug.xcconfig"; path = "Target Support Files/Pods-ExampleNotificationService/Pods-ExampleNotificationService.debug.xcconfig"; sourceTree = "<group>"; };
 		25E475541E6E93CA3453B388 /* ReceivedPushStreamHandlerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReceivedPushStreamHandlerSpec.swift; sourceTree = "<group>"; };
 		2703E005896D850D24809BBD /* CustomerTokenStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomerTokenStorage.swift; sourceTree = "<group>"; };
 		2E7E7832F3D9919E629B6FBB /* NSDictionaryGetSafelySpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NSDictionaryGetSafelySpec.swift; sourceTree = "<group>"; };
@@ -131,12 +129,9 @@
 		4D6EB1FE30768B500AEAA38C /* NotificationViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
 		4F6EC28B8E1B8076E1087C74 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		53DDFC6C2C842E49A8E9570E /* OpenedPushStreamHandlerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenedPushStreamHandlerSpec.swift; sourceTree = "<group>"; };
-		5C3EB419D26680CA320D8DBA /* Pods-ExampleNotificationContent.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExampleNotificationContent.release.xcconfig"; path = "Target Support Files/Pods-ExampleNotificationContent/Pods-ExampleNotificationContent.release.xcconfig"; sourceTree = "<group>"; };
 		607B31BEBC9EB1BB47E64883 /* ExampleNotificationContent.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExampleNotificationContent.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		622F531FF16133782BB97F9A /* Pods-ExampleNotificationService.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExampleNotificationService.release.xcconfig"; path = "Target Support Files/Pods-ExampleNotificationService/Pods-ExampleNotificationService.release.xcconfig"; sourceTree = "<group>"; };
 		6334DF389954F2F87CE17541 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		64BFE5F974076B1EB49FFF24 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
-		65BC4E6AAD45BFDDF9D0A8C2 /* Pods_ExampleNotificationService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ExampleNotificationService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		68A661D2F76B9564D53FCF22 /* UserNotificationsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotificationsUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/UserNotificationsUI.framework; sourceTree = DEVELOPER_DIR; };
 		70E25FDF24B2FD0EA0C6D023 /* ExampleNotificationContent.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ExampleNotificationContent.entitlements; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -148,7 +143,6 @@
 		7C4B530330082F225A43B95A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		83AD28990E32B919070683FA /* ConsentSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConsentSpec.swift; sourceTree = "<group>"; };
 		8BB6B85550174509D68DDC5A /* values */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = values; path = ../../../test/values; sourceTree = "<group>"; };
-		90DC9EDCC86C0C80D8A147B4 /* Pods-ExampleNotificationService.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExampleNotificationService.profile.xcconfig"; path = "Target Support Files/Pods-ExampleNotificationService/Pods-ExampleNotificationService.profile.xcconfig"; sourceTree = "<group>"; };
 		91870CC72DAD5DA7BECA8CB4 /* SegmentationDataStreamHandlerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SegmentationDataStreamHandlerSpec.swift; sourceTree = "<group>"; };
 		9507B40620AB511A6101BD70 /* InAppMessageActionStreamHandlerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InAppMessageActionStreamHandlerSpec.swift; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
@@ -165,15 +159,13 @@
 		A3351E119DAABBB88E521B45 /* ExponeaConfigurationChangeSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExponeaConfigurationChangeSpec.swift; sourceTree = "<group>"; };
 		B69B3167728F4CD72FEF62E3 /* ExponeaEventSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExponeaEventSpec.swift; sourceTree = "<group>"; };
 		BA73A66A94337EE1A7C5C91F /* RuntimeInAppContentBlockControllerBridgeSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RuntimeInAppContentBlockControllerBridgeSpec.swift; sourceTree = "<group>"; };
-		C4A1B2C3D4E5F60718293A4B /* ContentBlockCarouselSelectionBridgeSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentBlockCarouselSelectionBridgeSpec.swift; sourceTree = "<group>"; };
 		BFA2FB893FFAC97A0B79EDF4 /* LogLevelSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LogLevelSpec.swift; sourceTree = "<group>"; };
 		C35594435482D3D116DE6D97 /* ExponeaFlutterAppDelegateSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExponeaFlutterAppDelegateSpec.swift; sourceTree = "<group>"; };
-		C4090838FCF223809739CE93 /* Pods-ExampleNotificationContent.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ExampleNotificationContent.debug.xcconfig"; path = "Target Support Files/Pods-ExampleNotificationContent/Pods-ExampleNotificationContent.debug.xcconfig"; sourceTree = "<group>"; };
 		C42D31D8BAD01B4D3E6B6984 /* ReceivedPushSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReceivedPushSpec.swift; sourceTree = "<group>"; };
+		C4A1B2C3D4E5F60718293A4B /* ContentBlockCarouselSelectionBridgeSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentBlockCarouselSelectionBridgeSpec.swift; sourceTree = "<group>"; };
 		C70C32881F221826622F87EC /* OpenedPushSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenedPushSpec.swift; sourceTree = "<group>"; };
 		C7924634EBC23AE13AC9CCBC /* FlushModeSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlushModeSpec.swift; sourceTree = "<group>"; };
 		C8F1F99993194EF8FE45E751 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
-		DD5E3F96AD718862C2D47A05 /* Pods_ExampleNotificationContent.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ExampleNotificationContent.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		DFAB00B174E875F74426ED68 /* DeeplinkHandlingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeeplinkHandlingTests.swift; sourceTree = "<group>"; };
 		E765C699409D91C3D55BE4A7 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		E768164F10A126D3A4C18BF7 /* ExampleNotificationService.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = ExampleNotificationService.entitlements; sourceTree = "<group>"; };
@@ -200,7 +192,7 @@
 				A93C2DA86B7F6E204939366F /* Foundation.framework in Frameworks */,
 				C4871368E5E85FDE0FFFE51B /* UserNotifications.framework in Frameworks */,
 				698069F14F17EACC9D5E3B8E /* UserNotificationsUI.framework in Frameworks */,
-				5F5117B5C57680D5F852ED2F /* Pods_ExampleNotificationContent.framework in Frameworks */,
+				8ADE879B3207EB476D266D96 /* ExponeaSDK-Notifications in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -219,7 +211,7 @@
 			files = (
 				B6B4C4AFF803D16770F2E06A /* Foundation.framework in Frameworks */,
 				D2576FF1F43AB3E2F5567EF7 /* UserNotifications.framework in Frameworks */,
-				131E3BE71C28699C05761A48 /* Pods_ExampleNotificationService.framework in Frameworks */,
+				443E099D7652B361D0F26298 /* ExponeaSDK-Notifications in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -235,12 +227,6 @@
 				C8F1F99993194EF8FE45E751 /* Pods-RunnerTests.debug.xcconfig */,
 				E765C699409D91C3D55BE4A7 /* Pods-RunnerTests.release.xcconfig */,
 				98277AC9BF74A80478E75CDE /* Pods-RunnerTests.profile.xcconfig */,
-				5C3EB419D26680CA320D8DBA /* Pods-ExampleNotificationContent.release.xcconfig */,
-				C4090838FCF223809739CE93 /* Pods-ExampleNotificationContent.debug.xcconfig */,
-				151A4D87FE208632F388F5BE /* Pods-ExampleNotificationContent.profile.xcconfig */,
-				622F531FF16133782BB97F9A /* Pods-ExampleNotificationService.release.xcconfig */,
-				22C02B8AED6FE028F6032D07 /* Pods-ExampleNotificationService.debug.xcconfig */,
-				90DC9EDCC86C0C80D8A147B4 /* Pods-ExampleNotificationService.profile.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -305,8 +291,6 @@
 				0A347F86564C3BC6C38FEEAC /* Pods_Runner.framework */,
 				6334DF389954F2F87CE17541 /* Pods_RunnerTests.framework */,
 				32E547518E0F9F466B2EBA9B /* iOS */,
-				DD5E3F96AD718862C2D47A05 /* Pods_ExampleNotificationContent.framework */,
-				65BC4E6AAD45BFDDF9D0A8C2 /* Pods_ExampleNotificationService.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -414,7 +398,6 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				9008BB37BE2288223080252F /* Embed App Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				6489EE31FDAA1821A530A62F /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -434,7 +417,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3678AC0F2E42CF7804EE57BA /* Build configuration list for PBXNativeTarget "ExampleNotificationService" */;
 			buildPhases = (
-				57FECD68C3A71C2E3A3F7BEC /* [CP] Check Pods Manifest.lock */,
 				176ACCBE4A0CD7CAA41BD7AF /* Sources */,
 				A435800AB11CBAE7575CC760 /* Frameworks */,
 				2A6CD3CBBE31322AC69A58E3 /* Resources */,
@@ -444,6 +426,9 @@
 			dependencies = (
 			);
 			name = ExampleNotificationService;
+			packageProductDependencies = (
+				3F5C43B52540140302592A7A /* ExponeaSDK-Notifications */,
+			);
 			productName = ExampleNotificationService;
 			productReference = 41B6FEE828A52AC03EDB0C45 /* ExampleNotificationService.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -452,7 +437,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 719258DD422D9A5AB228B0A8 /* Build configuration list for PBXNativeTarget "ExampleNotificationContent" */;
 			buildPhases = (
-				4D0F204C0367BBA17AF9BE09 /* [CP] Check Pods Manifest.lock */,
 				C61ECB67CBCA9E35CF6D9875 /* Sources */,
 				6FDBF838AA2975F90939662E /* Frameworks */,
 				CE96941108E626E6AA3D5D85 /* Resources */,
@@ -462,6 +446,9 @@
 			dependencies = (
 			);
 			name = ExampleNotificationContent;
+			packageProductDependencies = (
+				032A14F897F92FCD04E72F9D /* ExponeaSDK-Notifications */,
+			);
 			productName = ExampleNotificationContent;
 			productReference = 607B31BEBC9EB1BB47E64883 /* ExampleNotificationContent.appex */;
 			productType = "com.apple.product-type.app-extension";
@@ -497,6 +484,7 @@
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
 				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */,
+				E0572D51DD4F2B03A17034A7 /* XCRemoteSwiftPackageReference "exponea-ios-sdk" */,
 			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
@@ -581,67 +569,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin\n";
-		};
-		4D0F204C0367BBA17AF9BE09 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-ExampleNotificationContent-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		57FECD68C3A71C2E3A3F7BEC /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-ExampleNotificationService-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		6489EE31FDAA1821A530A62F /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
 		};
 		9740EEB61CF901F6004384FC /* Run Script */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -816,7 +743,6 @@
 /* Begin XCBuildConfiguration section */
 		06DA08AD485CEBBE66AE79C9 /* Profile */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 151A4D87FE208632F388F5BE /* Pods-ExampleNotificationContent.profile.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -978,7 +904,6 @@
 		};
 		638B73B8B5CB145807471124 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 22C02B8AED6FE028F6032D07 /* Pods-ExampleNotificationService.debug.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -1180,7 +1105,6 @@
 		};
 		A1EA4BEEAD185EE6B3E991B3 /* Profile */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 90DC9EDCC86C0C80D8A147B4 /* Pods-ExampleNotificationService.profile.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -1214,7 +1138,6 @@
 		};
 		C821F151D1180C70185DF757 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C4090838FCF223809739CE93 /* Pods-ExampleNotificationContent.debug.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -1249,7 +1172,6 @@
 		};
 		D475F1C68201F0FC3BDA0790 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 622F531FF16133782BB97F9A /* Pods-ExampleNotificationService.release.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -1283,7 +1205,6 @@
 		};
 		E8E111900BAE40C18477E371 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5C3EB419D26680CA320D8DBA /* Pods-ExampleNotificationContent.release.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -1376,7 +1297,28 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		E0572D51DD4F2B03A17034A7 /* XCRemoteSwiftPackageReference "exponea-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/exponea/exponea-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 5.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		032A14F897F92FCD04E72F9D /* ExponeaSDK-Notifications */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0572D51DD4F2B03A17034A7 /* XCRemoteSwiftPackageReference "exponea-ios-sdk" */;
+			productName = "ExponeaSDK-Notifications";
+		};
+		3F5C43B52540140302592A7A /* ExponeaSDK-Notifications */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E0572D51DD4F2B03A17034A7 /* XCRemoteSwiftPackageReference "exponea-ios-sdk" */;
+			productName = "ExponeaSDK-Notifications";
+		};
 		78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlutterGeneratedPluginSwiftPackage;

@@ -63,7 +63,7 @@ In Xcode, select your application target, and on the `Signing & Capabilities` ta
 
 For your application to be able to respond to push notification-related events, its `AppDelegate` must implement several methods (see the [native iOS SDK documentation](https://documentation.bloomreach.com/engagement/docs/ios-sdk-push-notifications#step-3-implement-application-delegate-methods) for details).
 
-The [`ExponeaFlutterAppDelegate`](https://github.com/exponea/exponea-flutter-sdk/blob/main/ios/Classes/ExponeaFlutterAppDelegate.swift) class in the Flutter SDK provides default implementations of these methods. We recommend that you extend `ExponeaFlutterAppDelegate` in your `AppDelegate`. 
+The [`ExponeaFlutterAppDelegate`](https://github.com/exponea/exponea-flutter-sdk/blob/main/ios/exponea/Sources/exponea/ExponeaFlutterAppDelegate.swift) class in the Flutter SDK provides default implementations of these methods. We recommend that you extend `ExponeaFlutterAppDelegate` in your `AppDelegate`. 
 
 Open `AppDelegate.swift` and replace the contents with the following:
 
@@ -141,27 +141,31 @@ For each extension, follow the instructions in [Notification Extensions](https:/
 
 > 📘
 >
-> The Flutter SDK installs the native iOS SDK through CocoaPods. Also add `ExponeaSDK-Notifications` to your extension targets in `ios/Podfile`. Follow the CocoaPods steps in the native guide instead of the Swift Package Manager steps. The native guide recommends migrating to Swift Package Manager. Don't do that in a Flutter app yet: keep `ExponeaSDK-Notifications` in `ios/Podfile` until the Flutter SDK supports Swift Package Manager.
+> Your extension targets need the `ExponeaSDK-Notifications` library in the same version as the `ExponeaSDK` that the Flutter SDK installs. Follow the Swift Package Manager steps in the native guide:
 >
-> Use the same version as `ExponeaSDK`, which you can find in `ios/Podfile.lock`. For example, if `ios/Podfile.lock` lists `ExponeaSDK (5.1.0)`:
+> 1. In Xcode, open `ios/Runner.xcworkspace` and select **File > Add Package Dependencies...**.
+> 2. Enter `https://github.com/exponea/exponea-ios-sdk`, set **Dependency Rule** to **Exact Version**, and enter the `ExponeaSDK` version that the Flutter SDK uses. Flutter lists it under **Package Dependencies** in the Xcode project navigator and in the `Package.resolved` file in `ios/Runner.xcworkspace/xcshareddata/swiftpm/`. The [release notes](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-release-notes) for each Flutter SDK release also name it.
+> 3. Add the `ExponeaSDK-Notifications` library to each extension target. The Flutter SDK already adds `ExponeaSDK` to your app, so don't add it to any target.
+>
+> If the two versions differ, Xcode stops resolving packages and reports the conflict. When you update the Flutter SDK, set the exact version of the `exponea-ios-sdk` package in your Xcode project to the new `ExponeaSDK` version.
+>
+> If your app turned off Swift Package Manager and installs the Flutter SDK through CocoaPods, add `ExponeaSDK-Notifications` to your extension targets in `ios/Podfile` instead. Native iOS SDK versions after 5.1.0 aren't published to CocoaPods trunk. Install the SDK from the GitHub repository, using the same tag as the `ExponeaSDK` line in your `Runner` target (see [CocoaPods setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#cocoapods)):
 >
 > ```ruby
 > target 'NotificationService' do
 >   use_frameworks!
->   pod 'ExponeaSDK-Notifications', '5.1.0'
+>   pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
 > end
 >
 > target 'NotificationContent' do
 >   use_frameworks!
->   pod 'ExponeaSDK-Notifications', '5.1.0'
+>   pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
 > end
 > ```
 >
 > (Replace `NotificationService` and `NotificationContent` with your extension targets' names)
 >
-> CocoaPods doesn't warn you when the two versions differ. When you update the Flutter SDK, check `ExponeaSDK` in `ios/Podfile.lock` and update `ExponeaSDK-Notifications` in your extension targets to the same version.
->
-> Swift Package Manager support, including for notification extensions, is planned for the next release.
+> CocoaPods doesn't warn you when the two versions differ. When you update the Flutter SDK, update the tag of `ExponeaSDK` in your `Runner` target and of `ExponeaSDK-Notifications` in your extension targets to the same version.
 
 Calling the `ExponeaNotificationContentService.didReceive()` method will enhance the notification body with the image and actions delivered within the `UNNotification` payload. Notification actions shown by `ExponeaNotificationContentService` are registered with configurations to open your application with required information and handle campaign clicks automatically.
 

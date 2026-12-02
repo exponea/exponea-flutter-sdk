@@ -5,6 +5,7 @@
 
 import ExponeaSDK
 import Foundation
+import Flutter
 
 public class FlutterInAppContentBlockCarouselFactory: NSObject, FlutterPlatformViewFactory {
     private var messenger: FlutterBinaryMessenger

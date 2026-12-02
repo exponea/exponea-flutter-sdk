@@ -15,7 +15,7 @@ The Exponea Flutter SDK includes an example application you can use as a referen
 
 You must have the following software installed to be able to build and run the example app:
 
-- [Flutter SDK](https://docs.flutter.dev/tools/sdk)
+- [Flutter SDK](https://docs.flutter.dev/tools/sdk) 3.44 or higher
 - [Git](https://git-scm.com/)
 - [Android Studio](https://developer.android.com/studio) with a virtual or physical device set up to run the app on Android
 - [Xcode](https://developer.apple.com/xcode/) and [CocoaPods](https://cocoapods.org/) with a virtual or physical device set up to run the app on iOS
@@ -36,7 +36,7 @@ You must have the following software installed to be able to build and run the e
    flutter pub get
    ```
 3. To run the app on iOS:
-   1. Run CocoaPods in the `ios` directory to install dependencies:
+   1. Run CocoaPods in the `ios` directory to install the test dependencies of the `RunnerTests` target. Flutter installs the SDK itself through Swift Package Manager when you run the app.
       ```shell
       cd ios
       pod install

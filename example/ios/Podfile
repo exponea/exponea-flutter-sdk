@@ -32,6 +32,17 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+
+  # CocoaPods fallback only (Swift Package Manager off): install ExponeaSDK from its GitHub tag,
+  # the same Podfile line the docs give integrators. Native versions after 5.1.0 aren't on
+  # CocoaPods trunk. With Swift Package Manager on, the plugin's Package.swift already adds
+  # ExponeaSDK, so this pod would add a second copy. Keep the tag equal to ExponeaSDK in
+  # ios/exponea.podspec and ios/exponea/Package.swift.
+  plugins_dependencies = flutter_parse_plugins_file(File.join(File.dirname(File.realpath(__FILE__)), '..', '.flutter-plugins-dependencies'))
+  unless flutter_get_swift_package_manager_enabled(plugins_dependencies, 'ios')
+    pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+  end
+
   target 'RunnerTests' do
     inherit! :search_paths
 
@@ -41,18 +52,10 @@ target 'Runner' do
   end
 end
 
-# Rich push extensions. Keep the version equal to ExponeaSDK in the plugin podspec.
-target 'ExampleNotificationService' do
-  use_frameworks!
-
-  pod 'ExponeaSDK-Notifications', '5.1.0'
-end
-
-target 'ExampleNotificationContent' do
-  use_frameworks!
-
-  pod 'ExponeaSDK-Notifications', '5.1.0'
-end
+# The rich push extensions (ExampleNotificationService, ExampleNotificationContent) get
+# ExponeaSDK-Notifications through Swift Package Manager: the exponea-ios-sdk package reference
+# in Runner.xcodeproj, in both modes. Keep its exact version equal to ExponeaSDK in
+# ios/exponea/Package.swift and ios/exponea.podspec.
 
 post_install do |installer|
   installer.pods_project.targets.each do |target|

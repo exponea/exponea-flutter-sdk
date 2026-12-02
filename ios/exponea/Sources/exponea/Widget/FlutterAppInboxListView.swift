@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import Flutter
 import ExponeaSDK
 
 public class FlutterAppInboxListViewFactory: NSObject, FlutterPlatformViewFactory {

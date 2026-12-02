@@ -27,7 +27,11 @@ The Android native module is written in Kotlin, since that's also used for our n
 
 The iOS native module is written in Swift, since that's also used for our native [iOS SDK](https://documentation.bloomreach.com/engagement/docs/ios-sdk).
 
-* We use [CocoaPods](https://cocoapods.org/) to manage dependencies. You'll see a `Podfile` that defines dependencies for the "standalone" Xcode project that we use to develop the iOS native module. These pods won't be part of the released package, the `.podspec` file is located at package level. Run `pod install` before opening the Xcode project and starting development.
-* We use [Quick](https://github.com/Quick/Quick) and [Nimble](https://github.com/Quick/Nimble) to write tests. The tests are hosted by the example app's `RunnerTests` target:
-   * Run `pod install` in `example/ios`.
+* The plugin sources are in `ios/exponea/Sources/exponea/`. The plugin supports two package managers. Both declare the same dependencies, so keep them in sync:
+   * [Swift Package Manager](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-plugin-authors) (default): `ios/exponea/Package.swift`.
+   * [CocoaPods](https://cocoapods.org/) (fallback for apps that turned off Swift Package Manager): `ios/exponea.podspec`.
+* The plugin has no standalone Xcode project. To develop it, use the example app: run `flutter build ios` (or `flutter run`) in `example`, then open `example/ios/Runner.xcworkspace`.
+* The tests use [Quick](https://github.com/Quick/Quick) and [Nimble](https://github.com/Quick/Nimble). The example app's `RunnerTests` target hosts them and gets both through CocoaPods. To set them up:
+   1. In `example`, run `flutter pub get`, then `flutter build ios --debug --no-codesign` (or `flutter run`). The build generates the Swift packages that the `Runner` target links.
+   2. In `example/ios`, run `pod install`.
    * Then, run the tests in Xcode or with `xcodebuild test -workspace Runner.xcworkspace -scheme Runner -only-testing:RunnerTests`.

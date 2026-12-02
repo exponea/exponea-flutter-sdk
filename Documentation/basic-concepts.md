@@ -109,7 +109,7 @@ For example:
 
 `Cannot convert value of type 'T??' to specified type 'NSDictionary?'`
 
-The SWIFT_VERSION can be specified either in the `Podfile`:
+The SWIFT_VERSION can be specified either in the `Podfile` (if your app installs the SDK through CocoaPods):
 
 `ENV['SWIFT_VERSION'] = '5'`
 

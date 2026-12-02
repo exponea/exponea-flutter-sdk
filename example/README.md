@@ -6,10 +6,12 @@ Example app for the Exponea Flutter SDK. Each SDK feature has its own screen, an
 
 Developed with **Flutter 3.44.1** / **Dart 3.12.1** (latest stable at scaffold time).
 
-`pubspec.yaml` constraints (plugin-published support range):
+`pubspec.yaml` constraints of the example itself:
 
 - Dart: `>=3.0.0 <4.0.0`
 - Flutter: `>=3.10.0`
+
+The plugin it depends on requires Flutter 3.44+ and Dart 3.12+, so building the example needs at least those versions. On iOS, Flutter installs the plugin and the native SDK through Swift Package Manager; CocoaPods only installs Quick and Nimble for the `RunnerTests` target.
 
 ## Run
 
@@ -54,7 +56,7 @@ Keys: `EXPONEA_PROJECT_TOKEN`, `EXPONEA_AUTHORIZATION_TOKEN`, `EXPONEA_BASE_URL`
 
 ### iOS rich push
 
-The `ExampleNotificationService` and `ExampleNotificationContent` extensions (App Group `group.com.exponea.sdk.example`) handle images, action buttons and delivery tracking. Rich push needs a physical device.
+The `ExampleNotificationService` and `ExampleNotificationContent` extensions (App Group `group.com.exponea.sdk.example`) handle images, action buttons and delivery tracking. They link `ExponeaSDK-Notifications` from the `exponea-ios-sdk` Swift package, pinned to the same exact version as `ExponeaSDK` in the plugin. Rich push needs a physical device.
 
 ## Test
 
@@ -71,7 +73,7 @@ The example app also hosts the plugin's native unit tests. They read fixtures fr
 ```bash
 # Android (Kotlin)
 cd example/android && ./gradlew :app:testGmsDebugUnitTest
-# iOS (Quick/Nimble), after flutter pub get and pod install
+# iOS (Quick/Nimble), after flutter pub get, flutter build ios (or flutter run) and pod install
 cd example/ios && xcodebuild test -workspace Runner.xcworkspace -scheme Runner \
   -only-testing:RunnerTests -destination 'platform=iOS Simulator,name=iPhone 17'
 ```

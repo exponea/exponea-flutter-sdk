@@ -13,10 +13,14 @@ exponea: x.y.z
 
 ### iOS setup
 
+The SDK requires Flutter 3.44 or higher. Flutter installs the native iOS SDK through Swift Package Manager, which is on by default; no extra command is needed. Keep Swift Package Manager turned on.
+
+If your app turned Swift Package Manager off, Flutter uses CocoaPods instead. CocoaPods is a temporary fallback that a future major version will remove, once Flutter no longer allows turning Swift Package Manager off. Native iOS SDK versions after 5.1.0 aren't on CocoaPods trunk, so add `pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'` to the `Runner` target in `ios/Podfile`, with the tag equal to the `ExponeaSDK` version this SDK uses. Don't add it with Swift Package Manager on, and remove it if you turn Swift Package Manager on again. Then:
+
 * `$ cd ios`
 * `$ pod install`
 
-Minimal supported iOS version for Exponea SDK is 15.0, you may need to change iOS version on the first line of your `ios/Podfile` to `platform :ios, '15.0'`, or higher.
+Minimal supported iOS version for Exponea SDK is 15.0. With CocoaPods, you may need to change iOS version on the first line of your `ios/Podfile` to `platform :ios, '15.0'`, or higher.
 
 ### Android setup
 You'll most likely need to enable multidex. Edit `android/app/build.gradle` and add `multiDexEnabled true` to android defaultConfig.

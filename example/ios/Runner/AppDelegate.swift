@@ -297,7 +297,7 @@ final class ExampleRootViewController: UIViewController {
   ) -> Bool {
     Exponea.logger = AppDelegate.memoryLogger
     Exponea.logger.logLevel = .verbose
-    // CocoaPods often builds ExponeaSDK without DEBUG; enable runtime debug so
+    // ExponeaSDK may be built without DEBUG (Swift package or pod); enable runtime debug so
     // checkPushSetup self-check runs in this example app (Android uses FLAG_DEBUGGABLE).
     Exponea.shared.isDebugModeEnabled = true
 

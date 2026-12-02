@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-This repository ships the `exponea` Flutter plugin through pub.dev. It wraps the native Android SDK (Maven) and iOS SDK (CocoaPods) for Flutter integrators.
+This repository ships the `exponea` Flutter plugin through pub.dev. It wraps the native Android SDK (Maven) and iOS SDK (Swift Package Manager, with a CocoaPods fallback) for Flutter integrators.
 This is a **public SDK**. Public API, default behavior, and `Documentation/` reach integrators.
 
 Nested instruction files take precedence inside their directory:
@@ -15,7 +15,7 @@ Nested instruction files take precedence inside their directory:
 | [example/AGENTS.md](example/AGENTS.md) | Example app, GMS/HMS flavors, native test hosts, credentials  |
 
 Sibling SDKs: [Android](https://github.com/exponea/exponea-android-sdk), [iOS](https://github.com/exponea/exponea-ios-sdk), [React Native](https://github.com/exponea/exponea-react-native-sdk).
-Cross-platform contract: no standalone specification exists. Use the pinned native SDKs (versions in `android/build.gradle` and `ios/exponea.podspec`) and [Bloomreach mobile docs](https://documentation.bloomreach.com/engagement/docs/mobile-sdks). Report conflicts instead of inventing a contract.
+Cross-platform contract: no standalone specification exists. Use the pinned native SDKs (versions in `android/build.gradle`, `ios/exponea/Package.swift` and `ios/exponea.podspec`) and [Bloomreach mobile docs](https://documentation.bloomreach.com/engagement/docs/mobile-sdks). Report conflicts instead of inventing a contract.
 
 ## 2. Commands
 
@@ -27,14 +27,14 @@ flutter pub get
 
 ```bash
 (cd example && flutter build apk --debug --flavor gms)                                # Android build check
-(cd example/ios && pod install) && (cd example && flutter build ios --debug --no-codesign)   # iOS build check
+(cd example && flutter build ios --debug --no-codesign)                               # iOS build check (Swift Package Manager)
 ```
 
 ```bash
 flutter test                                                   # Dart unit + widget tests (test/)
 (cd example && flutter test)                                   # Example app tests incl. automation contract
 (cd example/android && ./gradlew :app:testGmsDebugUnitTest)    # Kotlin plugin tests, hosted by the example
-(cd example/ios && xcodebuild test -workspace Runner.xcworkspace -scheme Runner -only-testing:RunnerTests -destination 'platform=iOS Simulator,name=<device>')   # pick <device> from `xcrun simctl list devices available`
+(cd example && flutter build ios --debug --no-codesign) && (cd example/ios && pod install && xcodebuild test -workspace Runner.xcworkspace -scheme Runner -only-testing:RunnerTests -destination 'platform=iOS Simulator,name=<device>')   # pick <device> from `xcrun simctl list devices available`
 ```
 
 ```bash
@@ -49,14 +49,14 @@ dart run build_runner build                                    # regenerate *.mo
 There is no checked-in build/test CI. The only GitHub workflows upload `Documentation/` to ReadMe.
 Native plugin tests live under `example/`, not under `android/` or `ios/`; the nested guides explain why.
 Do not run `dart format` on existing files: the tree is not formatter-clean and the diff would be noise. Match the surrounding style.
-Toolchain versions live in `pubspec.yaml`, `android/build.gradle`, `ios/exponea.podspec`, `example/pubspec.yaml`, `example/android/settings.gradle.kts`, `example/android/app/build.gradle.kts`, `example/ios/Podfile{,.lock}`; read them there.
+Toolchain versions live in `pubspec.yaml`, `android/build.gradle`, `ios/exponea/Package.swift`, `ios/exponea.podspec`, `example/pubspec.yaml`, `example/android/settings.gradle.kts`, `example/android/app/build.gradle.kts`, `example/ios/Podfile{,.lock}`; read them there.
 
 ## 3. Public API stability
 
 - The migration guide for breaking changes is `Documentation/version-update.md`.
 - Library-private means: nothing under `lib/src/` is public unless `lib/exponea.dart` exports it; new Kotlin/Swift types stay `internal`/`private`.
 - Approval also covers a new method-channel name or payload key and a new public Kotlin/Swift host-app hook; a new optional named parameter with a default, a new internal encoder/parser or a characterization test does not need it.
-- Public surface is more than Dart: method names, event-channel names, platform-view type names and argument maps are a contract between `lib/src/platform/method_channel.dart`, `android/.../ExponeaPlugin.kt` and `ios/Classes/SwiftExponeaPlugin.swift`. All three change together.
+- Public surface is more than Dart: method names, event-channel names, platform-view type names and argument maps are a contract between `lib/src/platform/method_channel.dart`, `android/.../ExponeaPlugin.kt` and `ios/exponea/Sources/exponea/SwiftExponeaPlugin.swift`. All three change together.
 - Host-app entry points are public too: `ExponeaPlugin` companion functions and `ExponeaPushReceiver` on Android; `ExponeaFlutterAppDelegate` and `SwiftExponeaPlugin` static functions on iOS. Integrators call them from their own native code.
 - Native SDK identifies this wrapper by reflection: `@objc(IsExponeaFlutterSDK)`, `@objc(ExponeaFlutterVersion)` and the `ExponeaFlutterSDK*` manifest meta-data. Never rename them.
 - No automated API diff exists. Review `lib/exponea.dart` exports and the three method-name lists by hand.
@@ -68,7 +68,7 @@ Toolchain versions live in `pubspec.yaml`, `android/build.gradle`, `ios/exponea.
 - One method channel `com.exponea`; five event channels `com.exponea/{opened_push,received_push,in_app_messages,segmentation_data,sdk_auth}`. Platform views get a per-instance channel `com.exponea/<ViewType>/<viewId>`.
 - Dart models live in `lib/src/data/model/`, their encoders in `lib/src/data/encoder/`, config normalization in `lib/src/data/normalization/`. Every model crosses the bridge as a `Map` produced by an encoder; `Encodable.encodeClean()` drops nulls.
 - Android: `ExponeaPlugin` registers channels and platform-view factories; `ExponeaMethodHandler` dispatches by method name and calls `com.exponea.sdk.Exponea`. Parsers and coders live in `android/.../data/`.
-- iOS: `SwiftExponeaPlugin` dispatches via the `METHOD_NAME` enum and calls `ExponeaSDK.Exponea.shared`. Coders live in `ios/Classes/Data/`, stream handlers next to the plugin, views in `ios/Classes/Widget/`.
+- iOS: `SwiftExponeaPlugin` dispatches via the `METHOD_NAME` enum and calls `ExponeaSDK.Exponea.shared`. Sources live in `ios/exponea/Sources/exponea/`: coders in `Data/`, stream handlers next to the plugin, views in `Widget/`.
 - Persistence, HTTP, retries, identity and campaign state belong to the native SDKs. The wrapper only converts data and forwards calls; fix defects in the owning layer.
 - Event streams hold the last event until a Dart listener attaches. Stream handlers are re-created on every engine attach; the pending event and the current instance live in static fields, so the event survives engine reattach. Only `InAppMessageActionStreamHandler.currentInstance` is a process-wide singleton. Hot restart does not reset native state.
 - `configure` initializes the native SDK once per process on both platforms. Later calls (engine reattach, hot restart) only rebind the push and in-app callbacks to the current plugin instance and return `false`. Read the doc comment on `configure` before changing it.
@@ -114,12 +114,12 @@ What to run before calling a change done:
 
 - `Documentation/*.md` syncs to ReadMe via `.github/workflows/`: `develop` → sandbox, `main` → production. Keep the front matter (`title`, `slug`, `category`, `parent`, `content.excerpt`) intact. New public API ships with docs in the same PR.
 - Docs use ReadMe merge tags such as `{user.mkg}` and `{user.dh}` for product names. Do not replace them with literal names.
-- Releases are prepared by `prepare_release.js flutter` from the `sdk-release-scripts` repository, never by hand. It creates `feat/version_X.Y.Z` from a clean `develop`, bumps the plugin version (`pubspec.yaml`, `android/build.gradle`, `android/src/main/AndroidManifest.xml`, `ExponeaFlutterVersion` in `ios/Classes/SwiftExponeaPlugin.swift`) and the example app version (`example/pubspec.yaml`, `MARKETING_VERSION` in `example/ios/Runner.xcodeproj`), inserts the release-notes template into `Documentation/release-notes.md` and commits `feat/Version X.Y.Z`. Fill in the release notes and amend that commit. Do not add release-notes entries in feature PRs.
+- Releases are prepared by `prepare_release.js flutter` from the `sdk-release-scripts` repository, never by hand. It creates `feat/version_X.Y.Z` from a clean `develop`, bumps the plugin version (`pubspec.yaml`, `android/build.gradle`, `android/src/main/AndroidManifest.xml`, `ExponeaFlutterVersion` in `ios/exponea/Sources/exponea/SwiftExponeaPlugin.swift`) and the example app version (`example/pubspec.yaml`, `MARKETING_VERSION` in `example/ios/Runner.xcodeproj`), inserts the release-notes template into `Documentation/release-notes.md` and commits `feat/Version X.Y.Z`. Fill in the release notes and amend that commit. Every release's notes name the native iOS SDK version, also when it doesn't change (for example `Uses the native iOS SDK version 5.1.0 (unchanged).`): `Documentation/setup.md` and `Documentation/push-ios.md` send CocoaPods and notification-extension integrators there for the `:tag` and exact package version. Do not add release-notes entries in feature PRs.
 - The example app follows the plugin version; the script bumps both. `ios/exponea.podspec` keeps its placeholder version; Flutter ignores it.
 - The only `MARKETING_VERSION` left in `example/ios/Runner.xcodeproj` is on the RunnerTests target and must stay a plain three-part `X.Y.Z` equal to the plugin version. The script's pattern does not escape dots and accepts empty numbers, so any other value (for example `1.0` or `$(FLUTTER_BUILD_NAME)`) breaks the pbxproj or gets the wrong version. The Runner target itself takes its version from `example/pubspec.yaml`.
 - After the script runs, check its result: it also reads `example/android/local.properties`, a gitignored file that may not exist on a fresh checkout. Report a script failure instead of finishing the bump by hand.
-- Native SDK upgrade touches `android/build.gradle`, `example/android/app/build.gradle.kts`, `ios/exponea.podspec`, `example/ios/Podfile` (`ExponeaSDK-Notifications` pin), regenerated `example/ios/Podfile.lock`, and a release-notes line. The example pins carry comments saying they must equal the plugin pins.
-- `.pubignore` replaces `.gitignore` for pub and excludes `Documentation/`, `build/`, `coverage/` and every `AGENTS.md`/`CLAUDE.md` from the published package. Keep maintainer-only context out of `Documentation/`.
+- Native SDK upgrade touches `android/build.gradle`, `example/android/app/build.gradle.kts`, and a release-notes line. On iOS the `ExponeaSDK` version must be identical in: `ios/exponea.podspec`, `ios/exponea/Package.swift`, the `exponea-ios-sdk` package reference of the notification extensions in `example/ios/Runner.xcodeproj` (`exactVersion`), the `:tag` in `example/ios/Podfile`, and the `:tag` in the Podfile snippets of `README.md`, `Documentation/setup.md`, `Documentation/push-ios.md` and `Documentation/version-update.md`. A native upgrade changes only these version strings, then regenerates `Package.resolved` and `Podfile.lock`. CocoaPods apps install `ExponeaSDK` from the GitHub tag because native versions after 5.1.0 aren't on CocoaPods trunk; this needs `ExponeaSDK.podspec` and `ExponeaSDK-Notifications.podspec` at that tag. The pins carry comments saying they must stay equal.
+- `.pubignore` replaces `.gitignore` for pub and excludes `Documentation/`, `build/`, `.build/`, `.swiftpm/`, `.dart_tool/`, `.idea/`, `.vscode/`, `*.iml`, `coverage/` and every `AGENTS.md`/`CLAUDE.md` from the published package. Keep maintainer-only context out of `Documentation/`.
 
 ## 9. Commits and PRs
 

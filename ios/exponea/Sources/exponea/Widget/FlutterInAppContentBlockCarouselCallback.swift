@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import Flutter
 import ExponeaSDK
 
 class FlutterInAppContentBlockCarouselCallback : DefaultContentBlockCarouselCallback {
