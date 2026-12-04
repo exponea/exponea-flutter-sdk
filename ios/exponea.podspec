@@ -18,7 +18,7 @@ A new flutter plugin project.
   # Keep equal to ExponeaSDK in exponea/Package.swift, to the exponea-ios-sdk package
   # reference of the notification extensions in example/ios/Runner.xcodeproj, and to the
   # :tag in example/ios/Podfile and the Podfile snippets in the docs.
-  s.dependency 'ExponeaSDK', '5.1.0'
+  s.dependency 'ExponeaSDK', '5.2.0'
   s.dependency 'AnyCodable-FlightSchool', '~> 0.6.3'
   s.platform = :ios, '15.0'
 

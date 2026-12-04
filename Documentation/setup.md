@@ -55,11 +55,11 @@ target 'Runner' do
   use_frameworks!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
-  pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+  pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.2.0'
 end
 ```
 
-Set the tag to the `ExponeaSDK` version that the Flutter SDK uses. The [release notes](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-release-notes) for each Flutter SDK release name this version. If the tag doesn't match, `pod install` stops with `CocoaPods could not find compatible versions for pod "ExponeaSDK"` and shows the version the Flutter SDK needs. For example, `exponea (from .symlinks/plugins/exponea/ios) was resolved to 0.0.1, which depends on ExponeaSDK (= 5.1.0)`.
+Set the tag to the `ExponeaSDK` version that the Flutter SDK uses. The [release notes](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-release-notes) for each Flutter SDK release name this version. If the tag doesn't match, `pod install` stops with `CocoaPods could not find compatible versions for pod "ExponeaSDK"` and shows the version the Flutter SDK needs. For example, `exponea (from .symlinks/plugins/exponea/ios) was resolved to 0.0.1, which depends on ExponeaSDK (= 5.2.0)`.
 
 > ❗️
 >

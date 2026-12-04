@@ -40,7 +40,7 @@ target 'Runner' do
   # ios/exponea.podspec and ios/exponea/Package.swift.
   plugins_dependencies = flutter_parse_plugins_file(File.join(File.dirname(File.realpath(__FILE__)), '..', '.flutter-plugins-dependencies'))
   unless flutter_get_swift_package_manager_enabled(plugins_dependencies, 'ios')
-    pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+    pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.2.0'
   end
 
   target 'RunnerTests' do

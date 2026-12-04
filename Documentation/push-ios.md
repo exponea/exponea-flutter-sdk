@@ -154,12 +154,12 @@ For each extension, follow the instructions in [Notification Extensions](https:/
 > ```ruby
 > target 'NotificationService' do
 >   use_frameworks!
->   pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+>   pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.2.0'
 > end
 >
 > target 'NotificationContent' do
 >   use_frameworks!
->   pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+>   pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.2.0'
 > end
 > ```
 >

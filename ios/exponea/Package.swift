@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/exponea/exponea-ios-sdk", exact: "5.1.0"),
+        .package(url: "https://github.com/exponea/exponea-ios-sdk", exact: "5.2.0"),
         .package(url: "https://github.com/Flight-School/AnyCodable", .upToNextMinor(from: "0.6.3"))
     ],
     targets: [

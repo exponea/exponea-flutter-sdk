@@ -45,7 +45,7 @@ If your app turned off Swift Package Manager, Flutter keeps installing the SDK t
 Native iOS SDK versions after 5.1.0 aren't published to CocoaPods trunk. Add the following line to the `Runner` target in `ios/Podfile`, then run `pod install` in the `ios` directory:
 
 ```ruby
-pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+pod 'ExponeaSDK', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.2.0'
 ```
 
 The tag must be the `ExponeaSDK` version that the Flutter SDK uses. Don't add this line with Swift Package Manager on, because Flutter then already adds `ExponeaSDK` through the Swift package. If you turn Swift Package Manager on again, remove the line and run `pod install`. For details, see [CocoaPods setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#cocoapods).
@@ -60,7 +60,7 @@ If you use rich push notifications, move `ExponeaSDK-Notifications` in your exte
 If your app turned Swift Package Manager off, keep `ExponeaSDK-Notifications` in `ios/Podfile`, and install it from the GitHub repository with the same tag as `ExponeaSDK`:
 
 ```ruby
-pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.1.0'
+pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-sdk.git', :tag => '5.2.0'
 ```
 
 ### 4. iOS plugin class and registry key
