@@ -101,16 +101,9 @@ You may need to change the iOS version on the first line of your `ios/Podfile` t
 
 ### Android setup
 
-> 🚧 Built-in Kotlin migration is planned for the next release
+> 📘 Kotlin Gradle Plugin
 >
-> Starting with Android Gradle Plugin (AGP) 9, Flutter plugins are expected to use built-in Kotlin instead of applying the Kotlin Gradle Plugin (KGP). The SDK still applies KGP, so if your app uses AGP 9 or later, Flutter logs the following warning when you build the Android app:
->
-> ```
-> WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): exponea
-> Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
-> ```
->
-> Your app still builds as long as `android/gradle.properties` contains `android.builtInKotlin=false`, which the Flutter app template sets by default. Don't change it to `true` until the SDK supports built-in Kotlin, because the Android build then fails.
+> SDK versions 4.0.0 and higher don't apply the Kotlin Gradle Plugin (KGP). If your app uses Android Gradle Plugin (AGP) 8, or AGP 9 with `android.builtInKotlin=false` (required on Flutter 3.44 to 3.46), your app must declare KGP. Apps created from the Flutter template already declare it. For details, see [Update from 3.x.x to 4.x.x](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update#update-from-3xx-to-4xx).
 
 The minimum supported Android API level for the SDK is 24. You may need to set or update `minSdkVersion` in `android/app/build.gradle` to `24` or higher:
 

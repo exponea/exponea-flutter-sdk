@@ -15,7 +15,7 @@ The Exponea Flutter SDK includes an example application you can use as a referen
 
 You must have the following software installed to be able to build and run the example app:
 
-- [Flutter SDK](https://docs.flutter.dev/tools/sdk) 3.44 or higher
+- [Flutter SDK](https://docs.flutter.dev/tools/sdk) 3.47 or higher
 - [Git](https://git-scm.com/)
 - [Android Studio](https://developer.android.com/studio) with a virtual or physical device set up to run the app on Android
 - [Xcode](https://developer.apple.com/xcode/) and [CocoaPods](https://cocoapods.org/) with a virtual or physical device set up to run the app on iOS

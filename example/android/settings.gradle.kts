@@ -20,6 +20,8 @@ pluginManagement {
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     id("com.android.application") version "9.0.1" apply false
+    // Not applied: AGP compiles Kotlin with built-in Kotlin. Declaring it sets the Kotlin compiler version
+    // and keeps KGP on the classpath for builds with android.builtInKotlin=false.
     id("org.jetbrains.kotlin.android") version "2.3.20" apply false
     id("com.google.gms.google-services") version "4.3.14" apply false
 }

@@ -11,28 +11,26 @@ content:
 
 This guide will help you upgrade your Exponea SDK to the new version.
 
-> 🚧 Planned for the next release
->
-> The SDK plans to migrate the Android plugin to built-in Kotlin in the next release. Until then, Flutter logs a build warning, but your app still builds. Keep `android.builtInKotlin=false` in `android/gradle.properties` until the SDK supports built-in Kotlin. For details, see [Android setup](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#android-setup).
-
 > 📘 Update the notification extensions too
 >
-If you use rich push notifications, update `ExponeaSDK-Notifications` in your extension targets to the same version as `ExponeaSDK` every time you update the Flutter SDK.
-
-If you use Swift Package Manager, update the exact version of the `exponea-ios-sdk` package in your Xcode project. Xcode reports a conflict when the versions differ.
-
-If you use CocoaPods, update the `:tag` in `ios/Podfile` to the `ExponeaSDK` version that the Flutter SDK uses. Update it for `ExponeaSDK` in your `Runner` target and for `ExponeaSDK-Notifications` in your extension targets. CocoaPods doesn't warn you when the two versions differ.
-
-For details, see [Rich push notifications](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-push-ios#rich-push-notifications).
+> If you use
+> * Rich push notifications: update `ExponeaSDK-Notifications` in your extension targets to the same version as `ExponeaSDK` every time you update the Flutter SDK.
+> * Swift Package Manager: update the exact version of the `exponea-ios-sdk` package in your Xcode project. Xcode reports a conflict when the versions differ.
+> * CocoaPods: update the `:tag` in `ios/Podfile` to the `ExponeaSDK` version that the Flutter SDK uses. Update it for `ExponeaSDK` in your `Runner` target and for `ExponeaSDK-Notifications` in your extension targets. CocoaPods doesn't warn you when the two versions differ.
+>
+> For details, see [Rich push notifications](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-push-ios#rich-push-notifications).
 
 ## Update from 3.x.x to 4.x.x
 
-Version 4.0.0 adds Swift Package Manager support on iOS.
+Version 4.0.0 adds Swift Package Manager support on iOS. It also migrates the Android part of the plugin to built-in Kotlin, which Android Gradle Plugin (AGP) 9 introduced. The plugin no longer applies the Kotlin Gradle Plugin, so Flutter no longer warns that it does, and your app can build with built-in Kotlin enabled. AGP 10 makes built-in Kotlin mandatory.
 
 ### 1. Dart and Flutter version requirements
 
 * **Flutter:** 3.44.0 or higher (`flutter upgrade`)
 * **Dart:** 3.12.0 or higher (`sdk: '>=3.12.0 <4.0.0'`)
+* **Flutter 3.47.0 or higher** if your app uses AGP 9 with built-in Kotlin enabled (`android.builtInKotlin=true` or no setting in `android/gradle.properties`). Flutter 3.44 to 3.46 supports AGP 9 only with `android.builtInKotlin=false`.
+
+Apps on an older Flutter/Dart toolchain must upgrade before updating the SDK, or stay on version 3.x.
 
 ### 2. Swift Package Manager
 
@@ -68,6 +66,30 @@ pod 'ExponeaSDK-Notifications', :git => 'https://github.com/exponea/exponea-ios-
 The Objective-C class `ExponeaPlugin` on iOS is removed. Flutter now registers the plugin through `SwiftExponeaPlugin`, and the generated `GeneratedPluginRegistrant` picks up the change automatically. Change your code only if you registered the plugin manually from Objective-C, for example with `[ExponeaPlugin registerWithRegistrar:...]`. In that case, call `[SwiftExponeaPlugin registerWithRegistrar:...]` instead. `ExponeaFlutterAppDelegate` and the `SwiftExponeaPlugin` static methods don't change.
 
 The plugin's key in the Flutter plugin registry also changes from `ExponeaPlugin` to `SwiftExponeaPlugin`. If your native code looks up the plugin by that key, change the string to `SwiftExponeaPlugin`. For example, change `hasPlugin("ExponeaPlugin")`, `registrar(forPlugin: "ExponeaPlugin")`, or `valuePublished(byPlugin: "ExponeaPlugin")`. The error code `ExponeaPlugin` in `PlatformException` doesn't change.
+
+### 5. Kotlin Gradle Plugin on AGP 8 or with built-in Kotlin disabled
+
+The plugin no longer brings its own Kotlin Gradle Plugin (KGP). On AGP 8, or on AGP 9 with `android.builtInKotlin=false`, Flutter applies KGP to the plugin, so your app must declare KGP, usually in `android/settings.gradle.kts`.
+
+Use at least the KGP version that your Flutter version requires. For example:
+
+* Flutter 3.44 requires KGP 2.0.0 or higher.
+* Flutter 3.47 requires KGP 2.2.20 or higher.
+* Flutter 3.50 requires KGP 2.4.10 or higher.
+
+If the version is too low, Flutter stops the build with an error that names the minimum.
+
+```kotlin
+plugins {
+    // ...
+    // Use a KGP version that your Flutter version supports.
+    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
+}
+```
+
+Apps created from the Flutter template already declare it. No other code changes are required.
+
+To migrate your own app to built-in Kotlin, follow Flutter's [built-in Kotlin migration guide for app developers](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers).
 
 ## Update to version 3.0.0 or higher
 

@@ -148,7 +148,7 @@ What to run before calling a change done:
 - `Flutter` push callbacks on iOS arrive through `application(_:didReceiveRemoteNotification:)` only; the `fetchCompletionHandler` variant is never called by Flutter but must stay implemented.
 - `example/android` needs `--flavor gms` or `--flavor hms`; a bare `flutter run` fails.
 - `flutter pub get` on a Flutter other than the one that resolved `pubspec.lock` or `example/pubspec.lock` rewrites that lockfile (the `sdks:` block in each lock states the minimum it expects). Restore it with `git checkout` unless the task is a dependency upgrade.
-- The example app has a looser SDK constraint and its own `flutter_lints` major than the plugin. Do not "align" them in a feature PR.
+- The example app has a looser Dart SDK constraint and its own `flutter_lints` major than the plugin. Do not "align" them in a feature PR. It requires Flutter 3.47+ (its `android.builtInKotlin=true` needs it) while the plugin requires 3.44+.
 
 ## 13. Maintaining this file
 

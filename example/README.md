@@ -4,14 +4,14 @@ Example app for the Exponea Flutter SDK. Each SDK feature has its own screen, an
 
 ## Toolchain
 
-Developed with **Flutter 3.44.1** / **Dart 3.12.1** (latest stable at scaffold time).
+Built and tested with **Flutter 3.47.2** / **Dart 3.13.2**.
 
 `pubspec.yaml` constraints of the example itself:
 
-- Dart: `>=3.0.0 <4.0.0`
-- Flutter: `>=3.10.0`
+- Dart: `>=3.0.0 <4.0.0` (the plugin itself requires Dart 3.12+)
+- Flutter: `>=3.47.0` (the plugin needs 3.44; the example's `android.builtInKotlin=true` needs 3.47)
 
-The plugin it depends on requires Flutter 3.44+ and Dart 3.12+, so building the example needs at least those versions. On iOS, Flutter installs the plugin and the native SDK through Swift Package Manager; CocoaPods only installs Quick and Nimble for the `RunnerTests` target.
+On iOS, Flutter installs the plugin and the native SDK through Swift Package Manager; CocoaPods only installs Quick and Nimble for the `RunnerTests` target.
 
 ## Run
 
