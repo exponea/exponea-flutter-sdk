@@ -27,10 +27,10 @@ In your project's `pubspec.yaml` file, add a dependency to the Exponea Flutter S
 
 ```yaml
 dependencies:
-  exponea: 3.1.0
+  exponea: 4.0.0
 ```
 
-Optionally, you can specify a minimum version (for example, `^3.1.0`) or a version range (for example, `>=3.1.0 < 4.0.0`) instead of a specific version. Refer to [Version constraints](https://dart.dev/tools/pub/dependencies#version-constraints) in the Dart dependencies documentation for details.
+Optionally, you can specify a minimum version (for example, `^4.0.0`) or a version range (for example, `>=4.0.0 < 5.0.0`) instead of a specific version. Refer to [Version constraints](https://dart.dev/tools/pub/dependencies#version-constraints) in the Dart dependencies documentation for details.
 
 ### iOS setup
 

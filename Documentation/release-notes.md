@@ -11,9 +11,23 @@ content:
 
 > 📘
 >
-> Refer to the [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update) for details on updating from version 0.x.x to 1.x.x.
+> Refer to the [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update) for details on updating to the next major version.
 
-## Release Notes
+## Release Notes for 4.0.0
+#### December 07, 2026
+* Changed:
+  * Raises the minimum Flutter version to 3.44.0 and the minimum Dart SDK version to 3.12.0.
+  * Requires apps on Android Gradle Plugin 8, or with `android.builtInKotlin=false`, to declare the Kotlin Gradle Plugin. Apps created from the Flutter template already declare it.
+  * Requires rich push notification extensions on iOS to add `ExponeaSDK-Notifications` through Swift Package Manager, at the same version as `ExponeaSDK`. This doesn't apply if the app turned off Swift Package Manager.
+  * Removes the Objective-C `ExponeaPlugin` class on iOS and changes the plugin's key in the Flutter plugin registry to `SwiftExponeaPlugin`.
+  * Stops exporting `ExponeaPushReceiver` on Android, so other apps can no longer send push click broadcasts to it.
+  * Updates the native iOS SDK to version 5.2.0. The native Android SDK stays at version 5.5.0.
+  * For the steps to update from version 3.x.x to 4.x.x, see the [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update#update-from-3xx-to-4xx).
+* Added:
+  * Adds Swift Package Manager support on iOS, which Flutter 3.44 and later use by default. Keeps CocoaPods as a fallback for apps that turned off Swift Package Manager.
+  * Migrates the Android plugin to built-in Kotlin. The plugin no longer applies the Kotlin Gradle Plugin, so apps on Android Gradle Plugin 9 can build with built-in Kotlin enabled.
+
+
 ## Release Notes for 3.1.0
 #### November 19, 2026
 * Added:
