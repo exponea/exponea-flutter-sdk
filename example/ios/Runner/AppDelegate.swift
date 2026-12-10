@@ -149,8 +149,14 @@ enum DeeplinkLaunchOptions {
 }
 
 /// Forwards incoming links to Dart via AppDelegate + UIScene plugin hooks and tracks
-/// custom-scheme (`exponea://`) campaign clicks. Universal links are tracked by
-/// `SwiftExponeaPlugin`, so they are only forwarded here.
+/// custom-scheme (`exponea://`) campaign clicks. Universal links that arrive while the app is
+/// running are tracked by `SwiftExponeaPlugin`, so they are only forwarded here. Links that
+/// launch the app are handled by `ExampleSceneDelegate`.
+///
+/// Tracking custom-scheme links is optional and specific to this example; the SDK does not
+/// require it and does not do it on iOS. It is here so the iOS side behaves like the Android
+/// side, where `ExponeaPlugin.handleCampaignIntent` tracks every `VIEW` intent the app's intent
+/// filters accept, including `exponea://`. Integrators only need Universal Link tracking.
 final class ExampleDeeplinkHostPlugin: NSObject, FlutterPlugin, FlutterApplicationLifeCycleDelegate,
   FlutterSceneLifeCycleDelegate
 {
@@ -167,6 +173,7 @@ final class ExampleDeeplinkHostPlugin: NSObject, FlutterPlugin, FlutterApplicati
     bridge: DeeplinkBridge = .shared
   ) {
     if !isUniversalLink {
+      // Optional, example-only: matches Android, which tracks custom-scheme links too.
       trackCampaignClick(url)
     }
     bridge.ingestLink(url.absoluteString)
@@ -191,7 +198,7 @@ final class ExampleDeeplinkHostPlugin: NSObject, FlutterPlugin, FlutterApplicati
     continue userActivity: NSUserActivity,
     restorationHandler: @escaping ([Any]) -> Void
   ) -> Bool {
-    ingestUniversalLink(from: userActivity)
+    Self.ingestUniversalLink(from: userActivity)
     return false
   }
 
@@ -203,37 +210,121 @@ final class ExampleDeeplinkHostPlugin: NSObject, FlutterPlugin, FlutterApplicati
   }
 
   func scene(_ scene: UIScene, continue userActivity: NSUserActivity) -> Bool {
-    ingestUniversalLink(from: userActivity)
+    Self.ingestUniversalLink(from: userActivity)
     return false
   }
 
-  private func ingestUniversalLink(from activity: NSUserActivity) {
-    guard activity.activityType == NSUserActivityTypeBrowsingWeb,
-          let url = activity.webpageURL else {
+  /// The universal link carried by `activity`, or `nil` for any other activity.
+  static func universalLinkURL(from activity: NSUserActivity) -> URL? {
+    guard activity.activityType == NSUserActivityTypeBrowsingWeb else {
+      return nil
+    }
+    return activity.webpageURL
+  }
+
+  /// Forwards a universal link to Dart without tracking it; other activities are ignored.
+  static func ingestUniversalLink(from activity: NSUserActivity, bridge: DeeplinkBridge = .shared) {
+    guard let url = universalLinkURL(from: activity) else {
       return
     }
-    Self.handleIncomingURL(url, isUniversalLink: true)
+    handleIncomingURL(url, isUniversalLink: true, bridge: bridge)
   }
 }
 
-/// Captures links that launch the app. The implicit Flutter engine, and with it every plugin,
-/// is created after the scene connects, so plugin `scene(_:willConnectTo:options:)` callbacks
-/// never see these links.
+/// Captures links that launch the app.
+///
+/// `Main.storyboard` embeds the `FlutterViewController` in `ExampleRootViewController` through an
+/// embed segue, so the implicit Flutter engine, and with it every plugin, is created only after the
+/// scene connects. Flutter does not replay `scene(_:willConnectTo:options:)` to plugins registered
+/// later, so `SwiftExponeaPlugin` never sees a universal link that launches the app and this
+/// delegate tracks it instead. When the `FlutterViewController` is the window's root view
+/// controller, its engine already exists here and Flutter forwards the connection options to the
+/// plugin, which tracks the link itself, so it is not tracked twice.
+///
+/// The check follows the rule Flutter applies when the scene connects. A root
+/// `FlutterViewController` always has its engine registered. A `UINavigationController` or
+/// `UITabBarController` at the root creates its `FlutterViewController` child, and that engine,
+/// together with the storyboard, before the scene connects; Flutter registers that engine only when
+/// `UIApplication.supportsMultipleScenes` is `false`. It is always `false` on iPhone, even with
+/// `UIApplicationSupportsMultipleScenes` set in `Info.plist`. A `FlutterViewController` nested deeper,
+/// for example in a navigation controller inside a tab bar controller, is not detected: in a
+/// single-scene app the plugin already tracks the link there, so it is tracked twice.
 final class ExampleSceneDelegate: FlutterSceneDelegate {
+  /// Tracks a launch link through `SwiftExponeaPlugin.continueUserActivity`, the public entry point
+  /// that `Documentation/app-links.md` tells integrators to call from their scene delegate.
+  /// Replaced in tests.
+  static var trackUniversalLink: (NSUserActivity) -> Void = { activity in
+    SwiftExponeaPlugin.continueUserActivity(activity)
+  }
+
+  /// Whether Flutter forwards this scene's connection options to plugins, by the rule above. The
+  /// storyboard sets the window's root view controller, and a navigation or tab bar controller's
+  /// children, before `scene(_:willConnectTo:options:)` runs; a child behind an embed segue is added
+  /// only when the container's view loads, after the scene connects.
+  static func pluginSeesConnectionOptions(
+    rootViewControllerType: UIViewController.Type?,
+    childViewControllerTypes: [UIViewController.Type],
+    supportsMultipleScenes: Bool
+  ) -> Bool {
+    if rootViewControllerType is FlutterViewController.Type {
+      return true
+    }
+    return !supportsMultipleScenes
+      && childViewControllerTypes.contains { $0 is FlutterViewController.Type }
+  }
+
+  /// Handles the first universal link among the launch activities, as `SwiftExponeaPlugin` does.
+  static func handleLaunchUserActivities(
+    _ activities: Set<NSUserActivity>,
+    pluginSeesConnectionOptions: Bool,
+    bridge: DeeplinkBridge = .shared
+  ) {
+    guard let activity = activities.first(where: {
+      ExampleDeeplinkHostPlugin.universalLinkURL(from: $0) != nil
+    }) else {
+      return
+    }
+    if !pluginSeesConnectionOptions {
+      trackUniversalLink(activity)
+    }
+    ExampleDeeplinkHostPlugin.ingestUniversalLink(from: activity, bridge: bridge)
+  }
+
+  /// Handles the links from this scene's connection options. Reads the window's root view
+  /// controller and its children, which the storyboard sets before
+  /// `scene(_:willConnectTo:options:)` runs. Split out because tests cannot create
+  /// `UIScene.ConnectionOptions`.
+  func handleConnectionLinks(
+    urlContexts: Set<UIOpenURLContext>,
+    userActivities: Set<NSUserActivity>,
+    supportsMultipleScenes: Bool = UIApplication.shared.supportsMultipleScenes,
+    bridge: DeeplinkBridge = .shared
+  ) {
+    let root = window?.rootViewController
+    let pluginSeesOptions = Self.pluginSeesConnectionOptions(
+      rootViewControllerType: root.map { type(of: $0) },
+      childViewControllerTypes: root?.children.map { type(of: $0) } ?? [],
+      supportsMultipleScenes: supportsMultipleScenes
+    )
+    for context in urlContexts {
+      ExampleDeeplinkHostPlugin.handleIncomingURL(context.url, isUniversalLink: false, bridge: bridge)
+    }
+    Self.handleLaunchUserActivities(
+      userActivities,
+      pluginSeesConnectionOptions: pluginSeesOptions,
+      bridge: bridge
+    )
+  }
+
   override func scene(
     _ scene: UIScene,
     willConnectTo session: UISceneSession,
     options connectionOptions: UIScene.ConnectionOptions
   ) {
-    for context in connectionOptions.urlContexts {
-      ExampleDeeplinkHostPlugin.handleIncomingURL(context.url, isUniversalLink: false)
-    }
-    for activity in connectionOptions.userActivities
-    where activity.activityType == NSUserActivityTypeBrowsingWeb {
-      if let url = activity.webpageURL {
-        ExampleDeeplinkHostPlugin.handleIncomingURL(url, isUniversalLink: true)
-      }
-    }
+    handleConnectionLinks(
+      urlContexts: connectionOptions.urlContexts,
+      userActivities: connectionOptions.userActivities
+    )
     super.scene(scene, willConnectTo: session, options: connectionOptions)
   }
 }

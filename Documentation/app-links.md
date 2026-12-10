@@ -85,15 +85,60 @@ If you implement `UIApplicationDelegate` directly (no `FlutterAppDelegate`), cal
 
 If you use the standard migration (`FlutterSceneDelegate` declared in `Info.plist`), no manual implementation is required — the SDK registers itself via `addSceneDelegate` and tracks Universal Links automatically for both cold launch and warm launch.
 
-If you use the `FlutterSceneLifeCycleProvider` protocol and correctly forward scene callbacks to your `FlutterPluginSceneLifeCycleDelegate`, no manual forwarding is required — `addSceneDelegate` routes events to the SDK automatically.
+> ❗️
+>
+Automatic cold launch tracking needs the Flutter engine to exist before the scene connects. This is the case when the `FlutterViewController` is the window's root view controller, as in the default Flutter template. If your storyboard embeds the `FlutterViewController` in a Container View, the engine is created later, and the SDK doesn't track a Universal Link that launches the app. Warm launch isn't affected.
+
+In that setup, subclass `FlutterSceneDelegate`, declare it in `Info.plist` as `UISceneDelegateClassName` (`$(PRODUCT_MODULE_NAME).SceneDelegate`), and track the link before calling `super`:
+```swift
+import Flutter
+import exponea
+
+class SceneDelegate: FlutterSceneDelegate {
+    override func scene(_ scene: UIScene,
+                        willConnectTo session: UISceneSession,
+                        options connectionOptions: UIScene.ConnectionOptions) {
+        if !sdkTracksLaunchLink(),
+           let userActivity = connectionOptions.userActivities.first(where: {
+               $0.activityType == NSUserActivityTypeBrowsingWeb && $0.webpageURL != nil
+           }) {
+            SwiftExponeaPlugin.continueUserActivity(userActivity)
+        }
+        super.scene(scene, willConnectTo: session, options: connectionOptions)
+    }
+
+    // True when the FlutterViewController, and with it the SDK, already exists here,
+    // so the SDK tracks the link itself.
+    private func sdkTracksLaunchLink() -> Bool {
+        let root = window?.rootViewController
+        if root is FlutterViewController {
+            return true
+        }
+        return !UIApplication.shared.supportsMultipleScenes
+            && root?.children.contains(where: { $0 is FlutterViewController }) == true
+    }
+}
+```
+
+The `sdkTracksLaunchLink()` check skips tracking when the SDK already gets the link, so the campaign click isn't tracked twice. It skips tracking in these cases:
+
+- The `FlutterViewController` is the window's root view controller.
+- A `UINavigationController` or `UITabBarController` at the root holds the `FlutterViewController` directly, and `UIApplication.shared.supportsMultipleScenes` is `false`. That property is always `false` on iPhone, even when `UIApplicationSupportsMultipleScenes` is `true` in `Info.plist`.
+
+Everywhere else, including a Container View, the scene delegate tracks the link. The check doesn't detect a `FlutterViewController` nested deeper, for example in a navigation controller inside a tab bar controller. In a single-scene app, the SDK already tracks the link there, so the campaign click is tracked twice. `ExampleSceneDelegate` in the [example app](https://github.com/exponea/exponea-flutter-sdk/blob/main/example/ios/Runner/AppDelegate.swift) uses the same check.
+
+The scene delegate above tracks only the campaign click. When the `FlutterViewController` is embedded, Flutter's own deep linking doesn't receive the link that launches the app either. This affects `FlutterDeepLinkingEnabled`, which routers such as `go_router` rely on. The app opens on its initial route. To open the linked screen, pass the URL to Dart yourself, for example over a method channel, as `ExampleSceneDelegate` in the example app does.
+
+If you use the `FlutterSceneLifeCycleProvider` protocol and correctly forward scene callbacks to your `FlutterPluginSceneLifeCycleDelegate`, you don't need to forward them to the SDK yourself. `addSceneDelegate` routes the events to the SDK automatically.
 
 If you use a fully custom `SceneDelegate` that **doesn't** subclass `FlutterSceneDelegate` and **doesn't** forward Flutter scene lifecycle events to a `FlutterPluginSceneLifeCycleDelegate`, you must forward both the cold launch and warm launch events manually:
 ```swift
 func scene(_ scene: UIScene,
            willConnectTo session: UISceneSession,
            options connectionOptions: UIScene.ConnectionOptions) {
-    if let userActivity = connectionOptions.userActivities
-        .first(where: { $0.activityType == NSUserActivityTypeBrowsingWeb }) {
+    if let userActivity = connectionOptions.userActivities.first(where: {
+        $0.activityType == NSUserActivityTypeBrowsingWeb && $0.webpageURL != nil
+    }) {
         SwiftExponeaPlugin.continueUserActivity(userActivity)
     }
 }
