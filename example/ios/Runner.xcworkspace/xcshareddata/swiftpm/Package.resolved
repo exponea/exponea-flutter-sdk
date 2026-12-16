@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/exponea/exponea-ios-sdk",
       "state" : {
-        "revision" : "502edda2726eb149e1644a5ad30fe7205fc3b639",
-        "version" : "5.2.0"
+        "revision" : "d5f5aadf769557d364145e4cdf727cc824c64ef9",
+        "version" : "5.3.0"
       }
     },
     {

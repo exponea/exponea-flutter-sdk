@@ -5,7 +5,7 @@ buildscript {
     ext {
         androidGradlePluginVersion = '7.3.1'
 
-        exponeaSdkVersion = '5.5.0'
+        exponeaSdkVersion = '5.6.0'
         gsonVersion = '2.10.1'
     }
 
