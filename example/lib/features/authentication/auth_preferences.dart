@@ -15,6 +15,7 @@ class AuthFormData {
     this.customerId = '',
     this.baseUrl = '',
     this.applicationId = '',
+    this.inAppMessagesOfflineEnabled = false,
   });
 
   final IntegrationMode mode;
@@ -27,6 +28,7 @@ class AuthFormData {
   final String customerId;
   final String baseUrl;
   final String applicationId;
+  final bool inAppMessagesOfflineEnabled;
 }
 
 abstract final class AuthPreferences {
@@ -40,6 +42,7 @@ abstract final class AuthPreferences {
   static const _keyRegisteredId = 'registered_id';
   static const _keyBaseUrl = 'base_url';
   static const _keyApplicationId = 'application_id';
+  static const _keyInAppMessagesOffline = 'in_app_messages_offline';
 
   static Future<AuthFormData> load() async {
     final preferences = await SharedPreferences.getInstance();
@@ -56,6 +59,8 @@ abstract final class AuthPreferences {
       customerId: preferences.getString(_keyRegisteredId) ?? '',
       baseUrl: preferences.getString(_keyBaseUrl) ?? '',
       applicationId: preferences.getString(_keyApplicationId) ?? '',
+      inAppMessagesOfflineEnabled:
+          preferences.getBool(_keyInAppMessagesOffline) ?? false,
     );
   }
 
@@ -71,5 +76,9 @@ abstract final class AuthPreferences {
     await preferences.setString(_keyRegisteredId, request.customerId);
     await preferences.setString(_keyBaseUrl, request.baseUrl);
     await preferences.setString(_keyApplicationId, request.applicationId);
+    await preferences.setBool(
+      _keyInAppMessagesOffline,
+      request.inAppMessagesOfflineEnabled,
+    );
   }
 }

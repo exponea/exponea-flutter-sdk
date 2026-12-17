@@ -59,6 +59,7 @@ class ConfigurationTest {
         assertEquals(config.allowWebViewCookies, defaultConfig.allowWebViewCookies)
         assertEquals(config.manualSessionAutoClose, defaultConfig.manualSessionAutoClose)
         assertEquals(config.regenerateDeviceIdOnAnonymize, defaultConfig.regenerateDeviceIdOnAnonymize)
+        assertEquals(config.inAppMessagesOfflineEnabled, defaultConfig.inAppMessagesOfflineEnabled)
     }
 
     @Test
@@ -94,6 +95,7 @@ class ConfigurationTest {
         assertEquals(config.allowWebViewCookies, true)
         assertEquals(config.manualSessionAutoClose, true)
         assertEquals(config.regenerateDeviceIdOnAnonymize, true)
+        assertEquals(config.inAppMessagesOfflineEnabled, false)
         assertEquals(config.applicationId, "default-application")
     }
 
@@ -130,6 +132,7 @@ class ConfigurationTest {
         assertEquals(config.allowWebViewCookies, true)
         assertEquals(config.manualSessionAutoClose, true)
         assertEquals(config.regenerateDeviceIdOnAnonymize, true)
+        assertEquals(config.inAppMessagesOfflineEnabled, true)
         assertEquals(config.applicationId, "default-application")
     }
 

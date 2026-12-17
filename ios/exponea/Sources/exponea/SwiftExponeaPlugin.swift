@@ -1168,7 +1168,7 @@ public class SwiftExponeaPlugin: NSObject, FlutterPlugin {
                 data["customerIdentity"] as? [String: Any?]
             )
 
-            if customerIdentity != nil || config.regenerateDeviceIdOnAnonymize == true {
+            if customerIdentity != nil || config.requiresNativeConfiguration {
                 let nativeConfiguration = try parser.parseConfiguration(config, data: data)
                 exponeaInstance.configure(with: nativeConfiguration, authContext: customerIdentity)
                 exponeaInstance.flushingMode = .immediate

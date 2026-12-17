@@ -44,6 +44,15 @@
       "requirePushAuthorization": false
     },
     "pushTokenTrackingFrequency": "DAILY",
-    "regenerateDeviceIdOnAnonymize": true
+    "regenerateDeviceIdOnAnonymize": true,
+    "inAppMessagesOfflineEnabled": true
+  },
+  {
+    "integrationConfig": {
+      "projectToken": "mock-project-token",
+      "authorizationToken": "mock-auth-token"
+    },
+    "regenerateDeviceIdOnAnonymize": false,
+    "inAppMessagesOfflineEnabled": true
   }
 ]

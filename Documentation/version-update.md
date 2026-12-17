@@ -20,6 +20,27 @@ This guide will help you upgrade your Exponea SDK to the new version.
 >
 > For details, see [Rich push notifications](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-push-ios#rich-push-notifications).
 
+## Update to version 4.1.0 or higher
+
+Version 4.1.0 updates the native Android SDK to version 5.6.0 and the native iOS SDK to version 5.3.0.
+
+### In-app messages load from a catalog by default
+
+Starting with version 4.1.0, the SDK loads in-app messages from a catalog by default. The catalog lists every in-app message in the project, without their content. The SDK requests a message's content only when an event triggers the message.
+
+This changes how the SDK handles in-app messages when there's no network connection. Earlier versions downloaded all in-app messages targeted at the current customer, with their content, so the SDK could show them offline. Now the SDK shows a catalog message offline only if it already loaded the message's content since the last catalog load. The SDK keeps this content in memory only, so it's lost when the app restarts.
+
+To keep the previous behavior, set `inAppMessagesOfflineEnabled` to `true`:
+
+```dart
+final configuration = ExponeaConfiguration(
+  // ... your other configuration parameters
+  inAppMessagesOfflineEnabled: true,
+);
+```
+
+For details, see [Catalog loading and delivery](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-in-app-messages#catalog-loading-and-delivery).
+
 ## Update from 3.x.x to 4.x.x
 
 Version 4.0.0 adds Swift Package Manager support on iOS. It also migrates the Android part of the plugin to built-in Kotlin, which Android Gradle Plugin (AGP) 9 introduced. The plugin no longer applies the Kotlin Gradle Plugin, so Flutter no longer warns that it does, and your app can build with built-in Kotlin enabled. AGP 10 makes built-in Kotlin mandatory.

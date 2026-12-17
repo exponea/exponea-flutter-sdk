@@ -17,7 +17,7 @@ class CustomerIdentityParserTest {
 
     @Test
     fun `validate data`() {
-        assertEquals(4, data.size)
+        assertEquals(5, data.size)
     }
 
     @Test

@@ -232,6 +232,14 @@ The following parameters are specified in an `ExponeaConfiguration` object. Refe
   * Set this to `true` when your privacy requirements include a sign-out flow that produces two unlinkable customer profiles. The default (`false`) preserves the existing behavior where `device_id` persists across `anonymize()` calls.
   * Default value: `false`
 
+* `inAppMessagesOfflineEnabled`
+  * If `true`, the SDK loads all in-app messages with their content in one request instead of the in-app message catalog. It also preloads their images and fonts. Once loaded, the SDK can show the messages without a network connection.
+  * Offline display works only for 30 minutes after the last successful load. After that, the SDK reloads the messages before it shows one. If the reload fails, for example without a network connection, the SDK shows no message for that event.
+  * This option downloads more data than the catalog does. With the catalog, the SDK requests content only for a message that's about to be shown. For details, see [Catalog loading and delivery](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-in-app-messages#catalog-loading-and-delivery).
+  * Earlier SDK versions always loaded all in-app messages with their content. Set this to `true` to keep that behavior.
+  * On iOS, the SDK doesn't run the push notification setup self-check in debug builds when this is `true`.
+  * Default value: `false`
+
 * `applicationId`
   * This `applicationId` defines a unique identifier for the mobile app within the {user.mkg} project. Change this value only if your {user.mkg} project contains and supports multiple mobile apps.
   * This identifier distinguishes between different apps in the same project.

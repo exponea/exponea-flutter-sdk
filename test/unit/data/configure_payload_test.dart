@@ -8,11 +8,12 @@ void main() {
   group('encodeConfigurePayload', () {
     final data = readMapData('configure_payload');
     test('check data', () {
-      expect(data.length, 4);
+      expect(data.length, 5);
     });
     final projectOnlyData = data[0];
     final streamWithIdentityData = data[1];
     final projectWithIdentityData = data[2];
+    final offlineOnlyData = data[4];
 
     test('project config without customerIdentifier', () {
       const config = ExponeaConfiguration(
@@ -59,6 +60,19 @@ void main() {
         encodeConfigurePayload(config, customerIdentifier: customer),
         projectWithIdentityData,
       );
+    });
+
+    test('keeps regenerateDeviceIdOnAnonymize and inAppMessagesOfflineEnabled apart', () {
+      const config = ExponeaConfiguration(
+        integrationConfig: ProjectIntegrationConfig(
+          projectToken: 'mock-project-token',
+          authorizationToken: 'mock-auth-token',
+        ),
+        regenerateDeviceIdOnAnonymize: false,
+        inAppMessagesOfflineEnabled: true,
+      );
+
+      expect(encodeConfigurePayload(config), offlineOnlyData);
     });
 
     test('omits customerIdentity key when not provided', () {

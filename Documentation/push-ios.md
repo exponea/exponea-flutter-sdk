@@ -15,7 +15,14 @@ The Flutter SDK relies on the native iOS SDK to handle push notifications on iOS
 >
 > The SDK provides a push setup self-check feature to help developers successfully set up push notifications. The self-check will try to track the push token, request the {user.mkg} backend to send a silent push to the device, and check if the app is ready to open push notifications.
 >
-> To enable the setup check, call `ExponeaPlugin().checkPushSetup()` **before** [initializing the SDK](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#initialize-the-sdk):
+> To enable the setup check, call `ExponeaPlugin().checkPushSetup()` **before** [initializing the SDK](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#initialize-the-sdk).
+>
+> On iOS, the setup check doesn't run if you initialize the SDK with any of these:
+> - `inAppMessagesOfflineEnabled` set to `true`
+> - `regenerateDeviceIdOnAnonymize` set to `true`
+> - a `customerIdentifier` passed to `configure()`
+>
+> To run the setup check, initialize the SDK without these settings during development. Call `identifyCustomer()` after `configure()` instead of passing `customerIdentifier`.
 
 > ❗️Important
 >

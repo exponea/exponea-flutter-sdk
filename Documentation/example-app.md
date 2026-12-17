@@ -79,7 +79,8 @@ Run the app to open the **SDK Configuration** screen. The fields change dependin
 4. Enter the **API URL** (API base URL for the {user.br} platform).
 5. **Optional:** Enter an email address hard ID in the **Registered customer ID** field to identify the customer. Leave blank for anonymous tracking.
 6. **Optional:** Enter **Application ID (optional)** if your {user.mkg} project supports multiple mobile apps. If you leave this blank, the SDK uses the default value `default-application`. For more details, see [Configuration for Flutter SDK](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-configuration).
-7. Click **Start** to [initialize the SDK](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#initialize-the-sdk).
+7. **Optional:** Turn on **In-app messages offline mode** to set [`inAppMessagesOfflineEnabled`](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-configuration). The SDK then loads all in-app messages with their content instead of the catalog, so it can show them without a network connection. On iOS, the push setup self-check doesn't run while this switch is on.
+8. Click **Start** to [initialize the SDK](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-setup#initialize-the-sdk).
 
 The **Clear local data** button invokes `ExponeaPlugin().clearLocalCustomerData()` to delete all locally stored data without initializing the SDK.
 

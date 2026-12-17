@@ -58,6 +58,7 @@ class ExponeaConfigurationParserSpec: QuickSpec {
                 expect(notifTracking.isEnabled).to(equal(true))
 
                 expect(config.allowDefaultCustomerProperties).to(beNil())
+                expect(config.inAppMessagesOfflineEnabled).to(beNil())
             }
 
             it("defaultSession") {
@@ -103,6 +104,7 @@ class ExponeaConfigurationParserSpec: QuickSpec {
 
                 expect(config.allowDefaultCustomerProperties).to(equal(true))
                 expect(config.regenerateDeviceIdOnAnonymize).to(equal(true))
+                expect(config.inAppMessagesOfflineEnabled).to(equal(false))
             }
 
             it("full") {
@@ -148,6 +150,7 @@ class ExponeaConfigurationParserSpec: QuickSpec {
 
                 expect(config.allowDefaultCustomerProperties).to(equal(true))
                 expect(config.regenerateDeviceIdOnAnonymize).to(equal(true))
+                expect(config.inAppMessagesOfflineEnabled).to(equal(true))
             }
 
             it("normalized minimal") {
@@ -295,7 +298,7 @@ class ExponeaConfigurationParserSpec: QuickSpec {
                 .map { $0 as! [String: Any?] }
 
             it("verify data") {
-                expect(configurePayloadFixtures.count).to(equal(4))
+                expect(configurePayloadFixtures.count).to(equal(5))
             }
 
             it("parse absent customer identity") {
@@ -331,9 +334,10 @@ class ExponeaConfigurationParserSpec: QuickSpec {
                 expect(settings.streamId).to(equal("mock-stream-id"))
                 expect(settings.baseUrl).to(equal("https://stream.exponea.com"))
                 expect(nativeConfig.flushEventMaxRetries).to(equal(ExponeaSDK.Constants.Session.maxRetries))
+                expect(nativeConfig.inAppMessagesOfflineEnabled).to(equal(false))
             }
 
-            it("parse configuration with ios app group and regenerateDeviceIdOnAnonymize") {
+            it("parse configuration with ios app group, regenerateDeviceIdOnAnonymize and inAppMessagesOfflineEnabled") {
                 let payload = configurePayloadFixtures[3]
                 let config = try parser.parseConfig(payload)
                 let nativeConfig = try parser.parseConfiguration(config, data: payload)
@@ -342,11 +346,42 @@ class ExponeaConfigurationParserSpec: QuickSpec {
                 expect(nativeConfig.requirePushAuthorization).to(equal(false))
                 expect(nativeConfig.tokenTrackFrequency).to(equal(.daily))
                 expect(nativeConfig.regenerateDeviceIdOnAnonymize).to(equal(true))
+                expect(nativeConfig.inAppMessagesOfflineEnabled).to(equal(true))
 
                 let identity = parser.parseCustomerIdentity(
                     payload["customerIdentity"] as? [String: Any?]
                 )
                 expect(identity?.jwtToken).to(equal("mock-jwt-token"))
+            }
+
+            it("parse configuration with only inAppMessagesOfflineEnabled") {
+                let payload = configurePayloadFixtures[4]
+                let config = try parser.parseConfig(payload)
+                let nativeConfig = try parser.parseConfiguration(config, data: payload)
+
+                expect(config.requiresNativeConfiguration).to(beTrue())
+                expect(nativeConfig.regenerateDeviceIdOnAnonymize).to(equal(false))
+                expect(nativeConfig.inAppMessagesOfflineEnabled).to(equal(true))
+            }
+        }
+
+        describe("native configuration requirement") {
+            let parser = ConfigurationParser()
+            let cases: [(name: String, flags: [String: Any?], expected: Bool)] = [
+                ("no flag", [:], false),
+                ("flags turned off", ["regenerateDeviceIdOnAnonymize": false, "inAppMessagesOfflineEnabled": false], false),
+                ("only regenerateDeviceIdOnAnonymize", ["regenerateDeviceIdOnAnonymize": true], true),
+                ("only inAppMessagesOfflineEnabled", ["inAppMessagesOfflineEnabled": true], true)
+            ]
+
+            for testCase in cases {
+                it("is \(testCase.expected) with \(testCase.name)") {
+                    var payload: [String: Any?] = ["integrationConfig": ["streamId": "mock-stream-id"]]
+                    payload.merge(testCase.flags) { _, new in new }
+                    let config = try parser.parseConfig(payload)
+
+                    expect(config.requiresNativeConfiguration).to(equal(testCase.expected))
+                }
             }
         }
 

@@ -95,6 +95,33 @@ void main() {
     });
   });
 
+  group('PluginExponeaService.configure — in-app messages offline mode', () {
+    for (final mode in IntegrationMode.values) {
+      for (final enabled in [true, false]) {
+        test('passes $enabled to the ${mode.name} configuration', () async {
+          when(mockPlatform.configure(any, customerIdentifier: anyNamed('customerIdentifier')))
+              .thenAnswer((_) async => true);
+
+          await service.configure(
+            ConfigureRequest(
+              mode: mode,
+              baseUrl: 'https://api.exponea.com',
+              projectToken: 'test-token',
+              authorizationToken: 'test-auth',
+              streamId: 'test-stream',
+              inAppMessagesOfflineEnabled: enabled,
+            ),
+          );
+
+          final configuration = verify(
+            mockPlatform.configure(captureAny, customerIdentifier: anyNamed('customerIdentifier')),
+          ).captured.single as ExponeaConfiguration;
+          expect(configuration.inAppMessagesOfflineEnabled, enabled);
+        });
+      }
+    }
+  });
+
   group('PluginExponeaService.stopIntegration', () {
     test('stopIntegration: isConfigured becomes false and statusStore is notInitialized', () async {
       when(mockPlatform.configure(any, customerIdentifier: anyNamed('customerIdentifier')))

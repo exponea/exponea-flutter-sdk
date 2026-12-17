@@ -81,6 +81,11 @@ class ExponeaConfiguration {
   /// If true, `anonymize()` generates a new device_id so the new anonymous customer gets a fresh device_id.
   final bool? regenerateDeviceIdOnAnonymize;
 
+  /// If true, the SDK loads all in-app messages with their content in one request instead of the in-app message catalog,
+  /// so they can be shown without a network connection once loaded. Defaults to false, where the content is requested
+  /// only for a message that is about to be shown.
+  final bool? inAppMessagesOfflineEnabled;
+
   /// If null, 'applicationId' with default value 'default-application' will be used. Otherwise 'applicationId' must be in specific format see Documentation/configuration.md for more details.
   final String? applicationId;
 
@@ -113,6 +118,7 @@ class ExponeaConfiguration {
     this.inAppContentBlockPlaceholdersAutoLoad,
     this.manualSessionAutoClose,
     this.regenerateDeviceIdOnAnonymize,
+    this.inAppMessagesOfflineEnabled,
     this.applicationId,
   }) : assert(
           integrationConfig != null ||
@@ -136,6 +142,7 @@ class ExponeaConfiguration {
     List<String>? inAppContentBlockPlaceholdersAutoLoad,
     bool? manualSessionAutoClose,
     bool? regenerateDeviceIdOnAnonymize,
+    bool? inAppMessagesOfflineEnabled,
     String? applicationId,
   }) {
     return ExponeaConfiguration(
@@ -155,6 +162,7 @@ class ExponeaConfiguration {
       inAppContentBlockPlaceholdersAutoLoad: inAppContentBlockPlaceholdersAutoLoad,
       manualSessionAutoClose: manualSessionAutoClose,
       regenerateDeviceIdOnAnonymize: regenerateDeviceIdOnAnonymize,
+      inAppMessagesOfflineEnabled: inAppMessagesOfflineEnabled,
       applicationId: applicationId,
     );
   }

@@ -33,6 +33,7 @@ capabilities:
       - fld_auth_registered_id
       - fld_auth_api_url
       - fld_auth_application_id
+      - sw_auth_in_app_messages_offline
       - btn_auth_start
       - btn_auth_clear_local_data
       - id: fld_auth_stream_id

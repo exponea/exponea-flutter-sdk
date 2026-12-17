@@ -19,7 +19,14 @@ class ExponeaConfiguration {
     var inAppContentBlockPlaceholdersAutoLoad: [String]? = nil
     var manualSessionAutoClose: Bool = true
     var regenerateDeviceIdOnAnonymize: Bool? = nil
+    var inAppMessagesOfflineEnabled: Bool? = nil
     var applicationId: String? = nil
+
+    /// True when a flag is turned on that the native SDK accepts only in its `Configuration` object,
+    /// not as a parameter of `configure(_:pushNotificationTracking:...)`.
+    var requiresNativeConfiguration: Bool {
+        regenerateDeviceIdOnAnonymize == true || inAppMessagesOfflineEnabled == true
+    }
 
     init(_ data: [String: Any?], parser: ConfigurationParser) throws {
         if let integrationConfigData: [String: Any?] = try data.getOptional("integrationConfig") {
@@ -51,6 +58,9 @@ class ExponeaConfiguration {
         }
         if let regenerateDeviceIdOnAnonymize = data["regenerateDeviceIdOnAnonymize"] as? Bool {
             self.regenerateDeviceIdOnAnonymize = regenerateDeviceIdOnAnonymize
+        }
+        if let inAppMessagesOfflineEnabled = data["inAppMessagesOfflineEnabled"] as? Bool {
+            self.inAppMessagesOfflineEnabled = inAppMessagesOfflineEnabled
         }
         if let applicationId = data["applicationId"] as? String {
             self.applicationId = applicationId

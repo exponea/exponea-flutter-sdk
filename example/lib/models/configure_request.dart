@@ -12,6 +12,7 @@ class ConfigureRequest {
     this.jwtSecret = '',
     this.customerId = '',
     this.applicationId = '',
+    this.inAppMessagesOfflineEnabled = false,
   });
 
   final IntegrationMode mode;
@@ -24,6 +25,7 @@ class ConfigureRequest {
   final String jwtSecret;
   final String customerId;
   final String applicationId;
+  final bool inAppMessagesOfflineEnabled;
 
   bool get isBaseUrlValid {
     if (baseUrl.isEmpty) return false;

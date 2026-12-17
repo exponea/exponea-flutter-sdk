@@ -63,6 +63,7 @@ void main() {
           requirePushAuthorization: true,
           manualSessionAutoClose: true,
           regenerateDeviceIdOnAnonymize: true,
+          inAppMessagesOfflineEnabled: false,
           android: AndroidExponeaConfiguration(
             automaticPushNotifications: true,
             pushIcon: 12345,
@@ -118,6 +119,7 @@ void main() {
           requirePushAuthorization: true,
           manualSessionAutoClose: true,
           regenerateDeviceIdOnAnonymize: true,
+          inAppMessagesOfflineEnabled: true,
           android: AndroidExponeaConfiguration(
             automaticPushNotifications: true,
             pushIcon: 12345,
@@ -138,6 +140,17 @@ void main() {
         );
 
         expect(encode(config), normalizedFullData);
+      });
+
+      test('stream factory passes inAppMessagesOfflineEnabled', () async {
+        final config = ExponeaConfiguration.stream(
+          streamId: 'mock-stream-id',
+          inAppMessagesOfflineEnabled: true,
+        );
+        expect(encode(config), {
+          'integrationConfig': {'streamId': 'mock-stream-id'},
+          'inAppMessagesOfflineEnabled': true,
+        });
       });
     });
 
@@ -170,6 +183,7 @@ void main() {
         expect(decoded.inAppContentBlockPlaceholdersAutoLoad, null);
         expect(decoded.manualSessionAutoClose, null);
         expect(decoded.regenerateDeviceIdOnAnonymize, null);
+        expect(decoded.inAppMessagesOfflineEnabled, null);
         expect(decoded.baseUrl, null);
         expect(decoded.android, null);
         expect(decoded.ios, null);
@@ -201,6 +215,7 @@ void main() {
         expect(decoded.allowDefaultCustomerProperties, true);
         expect(decoded.advancedAuthEnabled, true);
         expect(decoded.regenerateDeviceIdOnAnonymize, true);
+        expect(decoded.inAppMessagesOfflineEnabled, false);
         expect(decoded.inAppContentBlockPlaceholdersAutoLoad, ["mock-placeholder-1", "mock-placeholder-2"]);
         expect(decoded.pushTokenTrackingFrequency, TokenFrequency.daily);
         expect(decoded.requirePushAuthorization, true);
@@ -249,6 +264,7 @@ void main() {
         expect(decoded.allowDefaultCustomerProperties, true);
         expect(decoded.advancedAuthEnabled, true);
         expect(decoded.regenerateDeviceIdOnAnonymize, true);
+        expect(decoded.inAppMessagesOfflineEnabled, true);
         expect(decoded.inAppContentBlockPlaceholdersAutoLoad, ["mock-placeholder-1", "mock-placeholder-2"]);
         expect(decoded.pushTokenTrackingFrequency, TokenFrequency.daily);
         expect(decoded.requirePushAuthorization, true);

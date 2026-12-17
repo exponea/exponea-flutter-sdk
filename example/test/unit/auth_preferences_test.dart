@@ -15,6 +15,7 @@ void main() {
     expect(data.mode, IntegrationMode.project);
     expect(data.projectToken, isEmpty);
     expect(data.baseUrl, isEmpty);
+    expect(data.inAppMessagesOfflineEnabled, isFalse);
   });
 
   test('AuthPreferences save and load round-trip', () async {
@@ -26,6 +27,7 @@ void main() {
       projectToken: 'proj',
       authorizationToken: 'auth',
       customerId: 'cust-1',
+      inAppMessagesOfflineEnabled: true,
     );
     await AuthPreferences.save(request);
 
@@ -36,5 +38,6 @@ void main() {
     expect(loaded.projectToken, 'proj');
     expect(loaded.authorizationToken, 'auth');
     expect(loaded.customerId, 'cust-1');
+    expect(loaded.inAppMessagesOfflineEnabled, isTrue);
   });
 }

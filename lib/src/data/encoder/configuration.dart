@@ -57,6 +57,7 @@ abstract class ExponeaConfigurationEncoder {
           .toList(growable: false),
       manualSessionAutoClose: data.getOptional('manualSessionAutoClose'),
       regenerateDeviceIdOnAnonymize: data.getOptional('regenerateDeviceIdOnAnonymize'),
+      inAppMessagesOfflineEnabled: data.getOptional('inAppMessagesOfflineEnabled'),
       applicationId: data.getOptional('applicationId'),
     );
   }
@@ -84,6 +85,7 @@ abstract class ExponeaConfigurationEncoder {
           config.inAppContentBlockPlaceholdersAutoLoad,
       'manualSessionAutoClose': config.manualSessionAutoClose,
       'regenerateDeviceIdOnAnonymize': config.regenerateDeviceIdOnAnonymize,
+      'inAppMessagesOfflineEnabled': config.inAppMessagesOfflineEnabled,
       'applicationId': config.applicationId,
     }..removeWhere((key, value) => value == null);
   }

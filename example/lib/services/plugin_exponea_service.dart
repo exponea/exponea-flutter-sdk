@@ -116,7 +116,9 @@ class PluginExponeaService implements ExponeaService {
         await _plugin.checkPushSetup();
       }
       // iOS workaround: plugin configure(with:authContext:) skips push
-      // self-check. Configure anonymously first (self-check path), then identify.
+      // self-check. Configure anonymously first (self-check path), then
+      // identify. The self-check still doesn't run while the in-app messages
+      // offline mode switch is on.
       if (Platform.isIOS && customerIdentifier != null) {
         await _plugin.configure(configuration);
         await _plugin.identifyCustomer(customerIdentifier);
@@ -627,6 +629,7 @@ class PluginExponeaService implements ExponeaService {
         pushTokenTrackingFrequency: TokenFrequency.onTokenChange,
         android: android,
         ios: ios,
+        inAppMessagesOfflineEnabled: request.inAppMessagesOfflineEnabled,
         applicationId: applicationId,
       );
     }
@@ -642,6 +645,7 @@ class PluginExponeaService implements ExponeaService {
       pushTokenTrackingFrequency: TokenFrequency.onTokenChange,
       android: android,
       ios: ios,
+      inAppMessagesOfflineEnabled: request.inAppMessagesOfflineEnabled,
       applicationId: applicationId,
     );
   }

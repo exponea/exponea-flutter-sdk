@@ -183,6 +183,37 @@ void main() {
     expect(service.clearCalled, isTrue);
   });
 
+  for (final enabled in [false, true]) {
+    testWidgets('in-app messages offline mode is $enabled when the switch is '
+        '${enabled ? 'turned on' : 'not touched'}', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'project_token': 'test-project-token',
+        'auth_token': 'test-auth-token',
+        'base_url': 'https://api.example.com',
+      });
+      final service = FakeExponeaService();
+      await pumpExampleApp(tester, service: service, startOnShell: false);
+
+      final offlineSwitch = find.descendant(
+        of: find.bySemanticsIdentifier('sw_auth_in_app_messages_offline'),
+        matching: find.byType(Switch),
+      );
+      expect(tester.widget<Switch>(offlineSwitch).value, isFalse);
+      if (enabled) {
+        await tester.ensureVisible(offlineSwitch);
+        await tester.tap(offlineSwitch);
+        await tester.pumpAndSettle();
+      }
+
+      final startButton = find.bySemanticsIdentifier('btn_auth_start');
+      await tester.ensureVisible(startButton);
+      await tester.tap(startButton);
+      await tester.pumpAndSettle();
+
+      expect(service.lastConfigureRequest?.inAppMessagesOfflineEnabled, enabled);
+    });
+  }
+
   testWidgets('lbl_auth_title is present on auth screen', (tester) async {
     await pumpExampleApp(tester, startOnShell: false);
 

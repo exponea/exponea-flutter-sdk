@@ -71,6 +71,9 @@ class ExponeaConfigurationParser {
             map.getOptional<Boolean>("regenerateDeviceIdOnAnonymize")?.let {
                 regenerateDeviceIdOnAnonymize = it
             }
+            map.getOptional<Boolean>("inAppMessagesOfflineEnabled")?.let {
+                inAppMessagesOfflineEnabled = it
+            }
             map.getOptional<String>("applicationId")?.let {
                 applicationId = it
             }

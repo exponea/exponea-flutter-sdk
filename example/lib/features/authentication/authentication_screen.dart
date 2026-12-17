@@ -36,6 +36,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
   late final TextEditingController _registeredIdController;
   late final TextEditingController _apiUrlController;
   late final TextEditingController _applicationIdController;
+  bool _inAppMessagesOfflineEnabled = false;
   bool _loading = false;
 
   @override
@@ -79,6 +80,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
           pick(data.customerId, env?.customerId ?? '');
       _apiUrlController.text = pick(data.baseUrl, env?.baseUrl ?? '');
       _applicationIdController.text = data.applicationId;
+      _inAppMessagesOfflineEnabled = data.inAppMessagesOfflineEnabled;
     });
   }
 
@@ -110,6 +112,7 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
       jwtSecret: _jwtSecretController.text.trim(),
       customerId: _registeredIdController.text.trim(),
       applicationId: _applicationIdController.text.trim(),
+      inAppMessagesOfflineEnabled: _inAppMessagesOfflineEnabled,
     );
   }
 
@@ -277,6 +280,13 @@ class _AuthenticationScreenState extends State<AuthenticationScreen> {
                 label: 'Application ID (optional)',
                 semanticsId: 'fld_auth_application_id',
               ),
+              _AuthSwitch(
+                label: 'In-app messages offline mode',
+                semanticsId: 'sw_auth_in_app_messages_offline',
+                value: _inAppMessagesOfflineEnabled,
+                onChanged: (value) =>
+                    setState(() => _inAppMessagesOfflineEnabled = value),
+              ),
               const SizedBox(height: 16),
               Semantics(
                 identifier: 'btn_auth_start',
@@ -365,6 +375,45 @@ class _ModeToggle extends StatelessWidget {
                 foregroundColor: BrandColors.black,
               ),
               child: const Text('Stream'),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AuthSwitch extends StatelessWidget {
+  const _AuthSwitch({
+    required this.label,
+    required this.semanticsId,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String semanticsId;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: ExcludeSemantics(child: Text(label))),
+        Semantics(
+          identifier: semanticsId,
+          label: label,
+          child: Switch(
+            value: value,
+            onChanged: onChanged,
+            thumbColor: WidgetStateProperty.resolveWith(
+              (states) => BrandColors.black,
+            ),
+            trackColor: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.selected)
+                  ? BrandColors.yellow
+                  : BrandColors.grey400,
             ),
           ),
         ),

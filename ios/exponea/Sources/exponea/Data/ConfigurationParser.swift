@@ -226,7 +226,8 @@ class ConfigurationParser {
             advancedAuthEnabled: config.advancedAuthEnabled,
             manualSessionAutoClose: config.manualSessionAutoClose,
             applicationID: config.applicationId,
-            regenerateDeviceIdOnAnonymize: config.regenerateDeviceIdOnAnonymize ?? false
+            regenerateDeviceIdOnAnonymize: config.regenerateDeviceIdOnAnonymize ?? false,
+            inAppMessagesOfflineEnabled: config.inAppMessagesOfflineEnabled ?? false
         )
     }
 }
