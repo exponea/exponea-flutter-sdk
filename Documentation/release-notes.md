@@ -13,6 +13,22 @@ content:
 >
 > Refer to the [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update) for details on updating to the next major version.
 
+## Release Notes for 4.1.0
+#### December 18, 2026
+* Changed:
+  * Loads in-app messages from a catalog without content by default. The SDK requests a message's content only when an event triggers the message, which reduces the data downloaded up front.
+  * Stops showing a message whose content isn't loaded yet when there's no network connection. To keep the previous behavior, set `inAppMessagesOfflineEnabled` to `true`. For details, see the [Flutter SDK version update guide](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-version-update#update-to-version-410-or-higher).
+  * Updates the native Android SDK to version 5.6.0. For details, see the [Android SDK release notes](https://documentation.bloomreach.com/engagement/docs/android-sdk-release-notes).
+  * Updates the native iOS SDK to version 5.3.0. For details, see the [iOS SDK release notes](https://documentation.bloomreach.com/engagement/docs/ios-sdk-release-notes).
+* Added:
+  * Adds the `inAppMessagesOfflineEnabled` configuration parameter (default `false`). When it's `true`, the SDK loads all in-app messages for the current customer with their content up front. It can then show them without a network connection for up to 30 minutes after the last successful load. For details, see [Configuration for Flutter SDK](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-configuration).
+  * Documents how the SDK loads and delivers in-app messages from the catalog, including troubleshooting tips. For details, see [Catalog loading and delivery](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-in-app-messages#catalog-loading-and-delivery).
+  * Documents how to track Universal Links that launch an iOS app when the `FlutterViewController` is embedded in a Container View. The SDK doesn't track these links automatically, so apps with this setup need to add the tracking to their scene delegate. For details, see [App Links and Universal Links](https://documentation.bloomreach.com/engagement/docs/flutter-sdk-links#ios).
+  * Adds an **In-app messages offline mode** switch to the example app.
+* Fixed:
+  * Fixes tracking of Universal Links that launch the example app on iOS.
+
+
 ## Release Notes for 4.0.0
 #### December 07, 2026
 * Changed:
